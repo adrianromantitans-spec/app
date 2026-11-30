@@ -1,8 +1,8 @@
 import {tr,ui,language} from './i18n.js?v=signup-locale-2';
-export const TERMS_VERSION='2026-11-16.1';
-export const PRIVACY_VERSION='2026-11-16.1';
+export const TERMS_VERSION='2026-11-30.1';
+export const PRIVACY_VERSION='2026-11-30.1';
 export const SUPPORT_EMAIL='support@divzplit.com';
-export function legalURL(kind){if(!['privacy','terms'].includes(kind))throw new Error('Invalid legal document');return new URL('./'+(kind==='privacy'?'privacy':'terms')+'/',import.meta.url).href;}
+export function legalURL(kind){if(!['privacy','terms'].includes(kind))throw new Error('Invalid legal document');const path=language==='en'?(kind==='privacy'?'privacy/':'terms/'):(kind==='privacy'?'privacidad/':'condiciones/')+language+'/';return new URL('./'+path,import.meta.url).href;}
 export function legalMetadata(accepted,ageBand,source){
  if(accepted!==true)throw new Error(tr('Debes aceptar las condiciones para crear una cuenta.'));
  if(ageBand!=='16_or_over')throw new Error(tr(ageBand==='under_16'?'Debes tener al menos 16 años para registrarte.':'Selecciona tu franja de edad.'));
