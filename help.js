@@ -1,10 +1,12 @@
-import {language} from './i18n.js?v=signup-locale-2';
-import {SUPPORT_EMAIL} from './legal.js?v=signup-locale-2';
+import {localizeEnglish} from './additional-copy.js';
+import {language} from './i18n.js?v=languages-pt-fr-1';
+import {SUPPORT_EMAIL} from './legal.js?v=languages-pt-fr-1';
 const copy={
  es:{title:'Centro de ayuda',back:'Volver a Cuenta',intro:'Respuestas para compartir gastos sin complicaciones.',search:'Buscar en la ayuda',placeholder:'Pagos, monedas, notificaciones…',count:'respuestas',countOne:'respuesta',empty:'No encontramos una respuesta para esa búsqueda.',clear:'Borrar búsqueda',contactTitle:'¿Necesitas más ayuda?',contactText:'Indica el grupo o la acción, qué esperabas y qué ocurrió. No envíes contraseñas ni datos completos de tarjetas.',contact:'Contactar con soporte'},
  en:{title:'Help centre',back:'Back to Account',intro:'Answers to make sharing expenses easier.',search:'Search help',placeholder:'Payments, currencies, notifications…',count:'answers',countOne:'answer',empty:'We could not find an answer for that search.',clear:'Clear search',contactTitle:'Need more help?',contactText:'Include the group or action, what you expected and what happened. Do not send passwords or full card details.',contact:'Contact support'},
  ro:{title:'Centrul de ajutor',back:'Înapoi la Cont',intro:'Răspunsuri pentru a împărți cheltuielile fără complicații.',search:'Caută în ajutor',placeholder:'Plăți, monede, notificări…',count:'răspunsuri',countOne:'răspuns',empty:'Nu am găsit un răspuns pentru această căutare.',clear:'Șterge căutarea',contactTitle:'Ai nevoie de ajutor?',contactText:'Indică grupul sau acțiunea, ce așteptai și ce s-a întâmplat. Nu trimite parole ori date complete de card.',contact:'Contactează asistența'}
 };
+for(const lang of ['pt','fr'])copy[lang]=Object.fromEntries(Object.entries(copy.en).map(([k,v])=>[k,localizeEnglish(v,lang)]));
 // Each article describes an existing feature. Questions and answers stay local.
 const content=[
  ['groups','Grupos y acceso','Groups and access','Grupuri și acces',[
@@ -45,13 +47,14 @@ const content=[
 const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function helpArticles(lang=language){
+ if(['pt','fr'].includes(lang))return helpArticles('en').map(a=>({...a,categoryTitle:localizeEnglish(a.categoryTitle,lang),question:localizeEnglish(a.question,lang),answer:localizeEnglish(a.answer,lang)}));
  const index={es:0,en:1,ro:2}[lang]??1;
  return content.flatMap(([category,...data])=>{const categoryTitle=data[index];return data[3].map(article=>({id:article[0],category,categoryTitle,question:article[1+index*2],answer:article[2+index*2]}));});
 }
 export function searchHelp(query,lang=language){const terms=normalize(query).split(/\s+/).filter(Boolean);return helpArticles(lang).filter(a=>terms.every(term=>normalize(a.categoryTitle+' '+a.question+' '+a.answer).includes(term)));}
 export function helpCentreView(query='',lang=language){
  const c=copy[lang]||copy.en,articles=helpArticles(lang);
- const legal={en:['Privacy','Terms','privacy/','terms/'],es:['Privacidad','Condiciones','privacidad/es/','condiciones/es/'],ro:['Confidențialitate','Condiții','privacidad/ro/','condiciones/ro/']}[lang]||['Privacy','Terms','privacy/','terms/'];
+ const legal={pt:['Privacidade','Termos','privacidad/pt/','condiciones/pt/'],fr:['Confidentialité','Conditions','privacidad/fr/','condiciones/fr/'],en:['Privacy','Terms','privacy/','terms/'],es:['Privacidad','Condiciones','privacidad/es/','condiciones/es/'],ro:['Confidențialitate','Condiții','privacidad/ro/','condiciones/ro/']}[lang]||['Privacy','Terms','privacy/','terms/'];
  const docURL=path=>new URL('./'+path,import.meta.url).href;
  const sections=content.map(([category])=>{const items=articles.filter(a=>a.category===category);return '<section class="help-section" data-help-section><h2>'+escape(items[0].categoryTitle)+'</h2>'+items.map(a=>'<details class="help-article" data-help-item="'+a.id+'"><summary>'+escape(a.question)+'<span aria-hidden="true">+</span></summary><p>'+escape(a.answer)+'</p></details>').join('')+'</section>';}).join('');
  return `<section class="help-page" aria-labelledby="help-title"><button class="help-back text-button" data-route="profile">← ${escape(c.back)}</button><header class="help-heading"><h1 id="help-title">${escape(c.title)}</h1><p>${escape(c.intro)}</p></header><label class="help-search"><span>${escape(c.search)}</span><input type="search" data-help-search value="${escape(query)}" placeholder="${escape(c.placeholder)}" maxlength="120" autocomplete="off"></label><p class="help-count" data-help-count role="status" aria-live="polite">${articles.length} ${escape(c.count)}</p><div class="help-results">${sections}</div><div class="help-empty" data-help-empty hidden><p>${escape(c.empty)}</p><button class="text-button" data-action="help-clear">${escape(c.clear)}</button></div><aside class="help-contact"><h2>${escape(c.contactTitle)}</h2><p>${escape(c.contactText)}</p><a class="button secondary" href="mailto:${SUPPORT_EMAIL}">${escape(c.contact)}</a><p class="help-legal"><a href="${escape(docURL(legal[2]))}">${escape(legal[0])}</a> · <a href="${escape(docURL(legal[3]))}">${escape(legal[1])}</a></p></aside></section>`;

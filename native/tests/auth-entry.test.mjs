@@ -15,7 +15,7 @@ function load({mode='welcome',provider='google',reduced=false,ready=true,user=nu
  let source=readFileSync(new URL('../src/App.js',import.meta.url),'utf8');if(broken)source=source.replace('function Auth({c,intro,onMeasure,reduced})','function Auth({c,intro,onMeasure})');
  const mod={exports:{}},compiled=babel.transformSync(source,{filename:'App.js',babelrc:false,configFile:false,presets:[preset]}).code;
  new Function('require','module','exports',compiled+'\nexports.AuthForTest=Auth;exports.ApplicationForTest=Application;')(localRequire,mod,mod.exports);
- const c={state,subscribe:noop,snapshot:()=>state,t:v=>v,group:null,model:{},cloud:{},i18n:{language:'en'}};
+ const c={state,subscribe:noop,snapshot:()=>state,t:v=>v,legalURL:kind=>'https://divzplit.com/'+kind+'/',group:null,model:{},cloud:{},i18n:{language:'en'}};
  return {c,writes,auth:()=>mod.exports.AuthForTest({c,intro:false,onMeasure:noop,reduced}),application:({sheet=null}={})=>{index=0;let slot=0;react.useState=v=>[slot++===2?sheet:v,noop];return mod.exports.ApplicationForTest({controller:c,reduced});}};
 }
 function nodes(tree){const result=[];function visit(n){if(!n||typeof n!=='object')return;result.push(n);for(const c of Array.isArray(n.props?.children)?n.props.children:[n.props?.children])Array.isArray(c)?c.forEach(visit):visit(c);}visit(tree);return result;}
@@ -47,9 +47,9 @@ test('native signup clears the password and shows a code form with a fixed pendi
  const verify=tree.find(n=>n.props?.onPress&&JSON.stringify(n.props?.children).includes('Verificar código'));assert.ok(verify);await verify.props.onPress();assert.deepEqual(verified,['alex@example.test','123456']);
 });
 test('the actual account language picker translates Automatic and preserves language autonyms',()=>{
- for(const [language,automatic] of [['es','Automático'],['en','Automatic'],['ro','Automat']]){
+ for(const [language,automatic] of [['es','Automático'],['en','Automatic'],['ro','Automat'],['pt','Automático'],['fr','Automatique']]){
   const f=load({user:{id:'viewer'},reduced:true});f.c.i18n.language=language;f.c.t=text=>nativeText(text,language);
   const buttons=nodes(f.application({sheet:{kind:'language'}})).filter(n=>typeof n.type==='function'&&n.type.name==='Button');
-  assert.deepEqual(buttons.map(n=>n.props.children),[automatic,'Español','English','Română']);
+  assert.deepEqual(buttons.map(n=>n.props.children),[automatic,'Español','English','Română','Português (Brasil)','Français']);
  }
 });

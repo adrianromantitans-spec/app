@@ -17,7 +17,7 @@ const featureStories=['expenses','shopping','polls','currency','groups','tasks',
  return `<article class="feature-story reveal" data-feature="${shot}"><div class="feature-story-copy"><p class="eyebrow"><span class="feature-number" aria-hidden="true">0${i+1}</span>${text(key+'Label')}</p>${text(key+'Title','h3')}${text(key+'Body','p','section-description')}</div><figure class="feature-story-visual"><div class="feature-story-aura" aria-hidden="true"></div><div class="phone feature-story-phone">${image(shot==='expenses'?'activity':shot,shot==='expenses'?'showActivityAlt':key+'Alt')}</div><figcaption data-copy="screenNote">${c.screenNote}</figcaption></figure></article>`;
 }).join('');
 const questions=[1,2,3,4,5].map(i=>`<details class="faq-item"><summary>${text('faq'+i)}<span class="faq-plus" aria-hidden="true">+</span></summary>${text('faq'+i+'Body','p')}</details>`).join('');
-const ld=JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'DivZplit',url:'https://divzplit.com/app/',applicationCategory:'FinanceApplication',operatingSystem:'Web',inLanguage:['es','en','ro'],offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'},image:'https://divzplit.com/assets/landing/share.webp?v=amount-100'});
+const ld=JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'DivZplit',url:'https://divzplit.com/app/',applicationCategory:'FinanceApplication',operatingSystem:'Web',inLanguage:['es','en','ro','pt','fr'],offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'},image:'https://divzplit.com/assets/landing/share.webp?v=amount-100'});
 const hash=createHash('sha256').update(ld).digest('base64');
 const html=`<!doctype html>
 <html lang="en">
@@ -39,7 +39,7 @@ const html=`<!doctype html>
  <link rel="preload" href="./assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="stylesheet" href="./landing.css?v=visual-53">
  <script type="application/ld+json">${ld}</script>
- <script type="module" src="./landing.js?v=screens-104"></script>
+ <script type="module" src="./landing.js?v=languages-pt-fr-1"></script>
 </head>
 <body>
  <a class="skip-link" href="#main" data-copy="skip">${c.skip}</a>
@@ -49,7 +49,7 @@ const html=`<!doctype html>
    <a href="#caracteristicas" data-copy="featuresNav">${c.featuresNav}</a><a href="#como-funciona" data-copy="howNav">${c.howNav}</a><a href="#planes" data-copy="plansNav">${c.plansNav}</a><a href="#preguntas" data-copy="faqNav">${c.faqNav}</a>
    <a class="mobile-login" href="./app/#acceso" data-app-link="login" data-copy="login">${c.login}</a>
   </nav>
-  <div class="nav-actions"><label class="language-control"><span class="sr-only" data-copy="language">${c.language}</span><select id="landing-language" aria-label="${c.language}" data-label="language"><option value="es" lang="es">ES</option><option value="en" lang="en" selected>EN</option><option value="ro" lang="ro">RO</option></select></label><a class="nav-login" data-app-link="login" href="./app/#acceso" data-copy="login">${c.login}</a>${cta('start','button-small button-primary')}<button class="menu-toggle" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="${c.menu}" data-label="menu">${icon('menu')}</button></div>
+  <div class="nav-actions"><label class="language-control"><span class="sr-only" data-copy="language">${c.language}</span><select id="landing-language" aria-label="${c.language}" data-label="language"><option value="es" lang="es">ES</option><option value="en" lang="en" selected>EN</option><option value="ro" lang="ro">RO</option><option value="pt" lang="pt-BR">PT-BR</option><option value="fr" lang="fr">FR</option></select></label><a class="nav-login" data-app-link="login" href="./app/#acceso" data-copy="login">${c.login}</a>${cta('start','button-small button-primary')}<button class="menu-toggle" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="${c.menu}" data-label="menu">${icon('menu')}</button></div>
  </div></header>
  <main id="main">
   <section class="hero"><div class="container hero-grid">

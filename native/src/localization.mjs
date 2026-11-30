@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../additional-copy.js';
 import {translations} from '../../translations.js';
 import {nativeCopy} from './collaboration.mjs';
 import {featureCopy} from './features.mjs';
@@ -433,13 +434,14 @@ export const nativeCopyExtra={
 
 // UI copy only: never pass group names, member names, titles or messages written by users.
 export const nativeCatalog={...translations,...nativeCopy,...featureCopy,...nativeCopyExtra};
+for(const entry of Object.values(nativeCatalog))for(const lang of ['pt','fr'])if(entry.en)entry[lang]=localizeEnglish(entry.en,lang);
 const sources=new Map();
 for(const [key,entry] of Object.entries(nativeCatalog))for(const value of Object.values(entry))if(typeof value==='string'&&!sources.has(value))sources.set(value,key);
 export function nativeText(text,language='es'){
  if(typeof text!=='string')return text;
  const key=Object.hasOwn(nativeCatalog,text)?text:sources.get(text);
  if(!key)return text;
- return language==='es'?key:nativeCatalog[key]?.[language]??key;
+ return language==='es'?key:nativeCatalog[key]?.[language]??nativeCatalog[key]?.en??key;
 }
 export function nativeTemplate(language,strings,...values){
  const key=strings.map((part,i)=>part+(i<values.length?`{${i}}`:'')).join('');

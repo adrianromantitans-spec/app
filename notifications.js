@@ -1,5 +1,5 @@
 import {loadingSkeleton} from './loading-ui.js?v=loading-92';
-import {tr,ui,language,locale} from './i18n.js?v=signup-locale-2';
+import {tr,ui,language,locale} from './i18n.js?v=languages-pt-fr-1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const idPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const titles={'shopping.added':'Productos nuevos en la lista','shopping.reminder':'Recordatorio de compra','tasks.reminder':'Recordatorio de tarea','polls.reminder':'Recordatorio de votación','expenses.added':'Nuevo gasto','expenses.updated':'Gasto modificado','expenses.deleted':'Gasto eliminado','polls.added':'Nueva votación','tasks.added':'Nueva tarea asignada','tasks.updated':'Tarea asignada','payment.requested':'Pago pendiente de confirmar','payments.added':'Pago confirmado','payment.rejected':'Pago no recibido','payment.cancelled':'Solicitud de pago cancelada'};
@@ -28,12 +28,12 @@ export class NotificationCentre {
  async syncDevice(account){const native=globalThis.divzplitNativePush;if(native){
   const state=await native.state();if(this.account!==account)return;
   if(state.userId!==account){await native.clear();this.enabled=false;return;}
-  if(state.enabled&&state.permission==='granted'&&this.settings?.push_ready){const token=await native.token();if(this.account!==account)return;await this.cloud.rpc('divzplit_register_native_push',{p_token:token,p_language:language});if(this.account===account)this.enabled=true;}else this.enabled=false;
+  if(state.enabled&&state.permission==='granted'&&this.settings?.push_ready){const token=await native.token();if(this.account!==account)return;await this.cloud.rpc('divzplit_register_native_push',{p_token:token,p_language:['es','en','ro'].includes(language)?language:'en'});if(this.account===account)this.enabled=true;}else this.enabled=false;
   return;
  }if(!pushEnvironment().supported)return;const binding=await this.workerMessage('GET_PUSH_ACCOUNT');if(this.account!==account)return;
   const registration=await this.registration(),subscription=await registration?.pushManager.getSubscription();if(this.account!==account)return;
   if(binding?.userId!==account){await this.workerMessage('CLEAR_PUSH_ACCOUNT');if(subscription)await subscription.unsubscribe();this.enabled=false;return;}
-  if(subscription&&this.settings?.push_ready){await this.cloud.registerPush(subscription,language);if(this.account===account)this.enabled=true;}
+  if(subscription&&this.settings?.push_ready){await this.cloud.registerPush(subscription,['es','en','ro'].includes(language)?language:'en');if(this.account===account)this.enabled=true;}
  }
  async disconnect(){const native=globalThis.divzplitNativePush;if(native){
   this.account=null;const epoch=++this.requestEpoch;this.enabled=false;clearInterval(this.timer);
@@ -62,7 +62,7 @@ export class NotificationCentre {
  async enable(){const env=pushEnvironment();if(!this.settings?.push_ready||!env.supported||(env.ios&&!env.installed))return;
   // Request permission immediately in the user's click, before any network await.
   const native=globalThis.divzplitNativePush;
-  if(native){const permission=native.requestPermission(),account=this.account,epoch=this.requestEpoch,onboarding=!!document.querySelector('.notification-onboarding');if(await permission!=='granted'){if(onboarding)this.closeModal();else this.showPreferences();return;}await this.deviceSync;if(this.account!==account)return;const token=await native.token();await this.cloud.rpc('divzplit_register_native_push',{p_token:token,p_language:language});if(this.account!==account){await this.cloud.rpc('divzplit_remove_native_push',{p_token:token});return;}await native.bind(account);if(this.account!==account||this.requestEpoch!==epoch){const state=await native.state();if(state.userId===account)await native.clear();return;}this.enabled=true;if(onboarding)this.closeModal();else this.showPreferences();this.toast(tr('Notificaciones activadas en este dispositivo.'));return;}
+  if(native){const permission=native.requestPermission(),account=this.account,epoch=this.requestEpoch,onboarding=!!document.querySelector('.notification-onboarding');if(await permission!=='granted'){if(onboarding)this.closeModal();else this.showPreferences();return;}await this.deviceSync;if(this.account!==account)return;const token=await native.token();await this.cloud.rpc('divzplit_register_native_push',{p_token:token,p_language:['es','en','ro'].includes(language)?language:'en'});if(this.account!==account){await this.cloud.rpc('divzplit_remove_native_push',{p_token:token});return;}await native.bind(account);if(this.account!==account||this.requestEpoch!==epoch){const state=await native.state();if(state.userId===account)await native.clear();return;}this.enabled=true;if(onboarding)this.closeModal();else this.showPreferences();this.toast(tr('Notificaciones activadas en este dispositivo.'));return;}
   const permissionPromise=Notification.permission==='default'?Notification.requestPermission():Promise.resolve(Notification.permission);
   const account=this.account,onboarding=!!document.querySelector('.notification-onboarding');if(await permissionPromise!=='granted'){if(onboarding)this.closeModal();else this.showPreferences();return;}
   await this.deviceSync;const registration=await this.registration();let subscription=await registration.pushManager.getSubscription();
@@ -71,7 +71,7 @@ export class NotificationCentre {
    const key=keyBytes(this.settings.public_key),oldKey=subscription?.options?.applicationServerKey;
    if(subscription&&oldKey&&String(new Uint8Array(oldKey))!==String(key)){await subscription.unsubscribe();subscription=null;}
    subscription??=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-   await this.cloud.registerPush(subscription,language);if(this.account!==account){await subscription.unsubscribe();return;}
+   await this.cloud.registerPush(subscription,['es','en','ro'].includes(language)?language:'en');if(this.account!==account){await subscription.unsubscribe();return;}
    const binding=await this.workerMessage('SET_PUSH_ACCOUNT',account);if(binding?.userId!==account)throw new Error(tr('No se han podido activar los avisos en este dispositivo. Vuelve a intentarlo.'));this.enabled=true;if(onboarding)this.closeModal();else this.showPreferences();this.toast(tr('Notificaciones activadas en este dispositivo.'));
   }catch(error){await this.workerMessage('CLEAR_PUSH_ACCOUNT').catch(()=>{});await subscription?.unsubscribe().catch(()=>{});throw error;}
  }

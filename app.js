@@ -1,28 +1,28 @@
 import {invitationURL,invitationCopy,shareChannels,shareNames,shareColors,sharePaths,shareBackgrounds,shareUnderlays,shareHref} from './invitation-share.js?v=brand-icons-1';
 import {loadingSkeleton,beginContentRefresh,showBusyInPlace,withSubmitFeedback,withClickFeedback} from './loading-ui.js?v=loading-92';
 import {startIntroTransition} from './intro-transition.js?v=auth-flight-3';
-import {helpCentreView,filterHelp} from './help.js?v=signup-locale-2';
-import {legalFields,legalLinks,legalMetadata} from './legal.js?v=signup-locale-2';
-import {settlementPlan} from './settlement-plan.js?v=signup-locale-2';
-import {groupMode,homeSummary,groupForMode,recentExpenses} from './home.js?v=signup-locale-2';
-import {convertedAmount,validConversion} from './fx.js?v=signup-locale-2';
-import {optionalBudget,localDateTime,planClosed,planningFields} from './planning.js?v=signup-locale-2';
-import {receiptTools,clearReceiptAutofill,cancelReceiptReader,resetReceiptReader,handleReceiptAction} from './receipt-ui.js?v=signup-locale-2';
-import {tr,ui,locale,language,languageName,initializeLanguage,setLanguage} from './i18n.js?v=signup-locale-2';
-import {nextOccurrence,materializeRecurring,prepareReceipt} from './extras.js?v=signup-locale-2';
-import {money as formatMoney,currencies,currencyDigits,currencyScale,currencyStep, currencyOf,currencyUnit,canChangeCurrency,checkCurrencyChange, uid, totalSpent, balances, settlements, addExpense, updateExpense, validateExpense, expenseShares, decimalUnits, vote, seed, expenseCategories, categoryEmoji, inferExpenseCategory} from './model.js?v=signup-locale-2';
+import {helpCentreView,filterHelp} from './help.js?v=languages-pt-fr-1';
+import {legalFields,legalLinks,legalMetadata} from './legal.js?v=languages-pt-fr-1';
+import {settlementPlan} from './settlement-plan.js?v=languages-pt-fr-1';
+import {groupMode,homeSummary,groupForMode,recentExpenses} from './home.js?v=languages-pt-fr-1';
+import {convertedAmount,validConversion} from './fx.js?v=languages-pt-fr-1';
+import {optionalBudget,localDateTime,planClosed,planningFields} from './planning.js?v=languages-pt-fr-1';
+import {receiptTools,clearReceiptAutofill,cancelReceiptReader,resetReceiptReader,handleReceiptAction} from './receipt-ui.js?v=languages-pt-fr-1';
+import {tr,ui,locale,language,languageName,initializeLanguage,setLanguage} from './i18n.js?v=languages-pt-fr-1';
+import {nextOccurrence,materializeRecurring,prepareReceipt} from './extras.js?v=languages-pt-fr-1';
+import {money as formatMoney,currencies,currencyDigits,currencyScale,currencyStep, currencyOf,currencyUnit,canChangeCurrency,checkCurrencyChange, uid, totalSpent, balances, settlements, addExpense, updateExpense, validateExpense, expenseShares, decimalUnits, vote, seed, expenseCategories, categoryEmoji, inferExpenseCategory} from './model.js?v=languages-pt-fr-1';
 import {Cloud} from './cloud.js?v=auth-captcha-1';
-import {historyView,paymentRequestsView} from './activity-ui.js?v=signup-locale-2';
-import {activityText,activitySummary,activityChartView,activityTimelineView,fitActivityAmount} from './activity-overview.js?v=signup-locale-2';
-import {NotificationCentre} from './notifications.js?v=signup-locale-2';
+import {historyView,paymentRequestsView} from './activity-ui.js?v=languages-pt-fr-1';
+import {activityText,activitySummary,activityChartView,activityTimelineView,fitActivityAmount} from './activity-overview.js?v=languages-pt-fr-1';
+import {NotificationCentre} from './notifications.js?v=languages-pt-fr-1';
 import {cloudConfig} from './config.js';
 import {protectedGoogleURL} from './oauth-protection.js?v=turnstile-loader-2';
 import {browserAuthCaptcha} from './auth-captcha.js?v=turnstile-loader-2';
-import {welcomePage,socialButtons,brandWordmark} from './auth-ui.js?v=signup-locale-2';
+import {welcomePage,socialButtons,brandWordmark} from './auth-ui.js?v=languages-pt-fr-1';
 
-import {languageSelection} from './language.js?v=language-78';
+import {languageSelection} from './language.js?v=languages-pt-fr-1';
 const oauthProtection=cloudConfig.oauthProtection;
-const languageLabels={es:'Español',en:'English',ro:'Română'};
+const languageLabels={es:'Español',en:'English',ro:'Română',pt:'Português (Brasil)',fr:'Français'};
 let selectedLanguage=languageSelection();
 initializeLanguage();
 // Keep Supabase's existing allowed root callback; landing-route forwards it to /app/.
@@ -696,10 +696,10 @@ function profileContent() {
 }
 
 function languageModal(){
- openModal(tr('Idioma'),ui`<div class="language-options">${['auto','es','en','ro'].map(code=>`<button type="button" class="language-option ${selectedLanguage===code?'is-selected':''}" data-language-choice="${code}" aria-pressed="${selectedLanguage===code}"><span>${code==='auto'?tr('Automático'):languageLabels[code]}${code==='auto'?`<small>${tr('Según el dispositivo')}</small>`:''}</span><span class="language-choice-mark" aria-hidden="true">${selectedLanguage===code?icon('check'):''}</span></button>`).join('')}</div><p class="language-note">Se guarda en este dispositivo.</p>`);
+ openModal(tr('Idioma'),ui`<div class="language-options">${['auto','es','en','ro','pt','fr'].map(code=>`<button type="button" class="language-option ${selectedLanguage===code?'is-selected':''}" data-language-choice="${code}" aria-pressed="${selectedLanguage===code}"><span>${code==='auto'?tr('Automático'):languageLabels[code]}${code==='auto'?`<small>${tr('Según el dispositivo')}</small>`:''}</span><span class="language-choice-mark" aria-hidden="true">${selectedLanguage===code?icon('check'):''}</span></button>`).join('')}</div><p class="language-note">Se guarda en este dispositivo.</p>`);
 }
 function applyLanguage(selection){
- if(!['auto','es','en','ro'].includes(selection))return;
+ if(!['auto','es','en','ro','pt','fr'].includes(selection))return;
  // A language link must not override a later choice from Account.
  const url=new URL(location.href);url.searchParams.delete('lang');history.replaceState(null,'',url.pathname+url.search+url.hash);
  const saved=setLanguage(selection);selectedLanguage=selection;

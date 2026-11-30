@@ -1,6 +1,7 @@
-import {expenseShares,money,currencyOf,currencyDigits,currencyScale} from './model.js?v=signup-locale-2';
-import {language,locale,tr} from './i18n.js?v=signup-locale-2';
-import {activityEventLabel} from './activity-ui.js?v=signup-locale-2';
+import {localizeEnglish} from './additional-copy.js';
+import {expenseShares,money,currencyOf,currencyDigits,currencyScale} from './model.js?v=languages-pt-fr-1';
+import {language,locale,tr} from './i18n.js?v=languages-pt-fr-1';
+import {activityEventLabel} from './activity-ui.js?v=languages-pt-fr-1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // New Activity copy reads the shared live language selection, like the landing's own copy.
 const copy={
@@ -28,7 +29,7 @@ const copy={
  'Pagado por':['Paid by','Plătit de'],
  'Últimos cambios del grupo':['Latest group changes','Ultimele modificări ale grupului'],
 };
-export const activityText=key=>language==='es'?key:copy[key]?.[language==='ro'?1:0]??tr(key);
+export const activityText=key=>language==='es'?key:['pt','fr'].includes(language)?localizeEnglish(copy[key]?.[0]??tr(key),language):copy[key]?.[language==='ro'?1:0]??tr(key);
 export function activitySummary(group){
  const categories=new Map(),payers=new Map();let total=0,ownShare=0;
  for(const expense of group.expenses||[]){

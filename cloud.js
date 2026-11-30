@@ -1,7 +1,7 @@
-import {legalMetadata} from './legal.js?v=signup-locale-2';
-import {currencyOf} from './model.js?v=signup-locale-2';
-import {tr,language} from './i18n.js?v=signup-locale-2';
-import {receiptPath} from './extras.js?v=signup-locale-2';
+import {legalMetadata} from './legal.js?v=languages-pt-fr-1';
+import {currencyOf} from './model.js?v=languages-pt-fr-1';
+import {tr,language} from './i18n.js?v=languages-pt-fr-1';
+import {receiptPath} from './extras.js?v=languages-pt-fr-1';
 import {captchaText} from './auth-captcha-copy.js';
 // Small Supabase REST client: no third-party scripts or privileged browser keys.
 export function validateConfig(config) {
@@ -241,7 +241,7 @@ export class Cloud {
     this.bindGoogleBrokerFlow(result.flowId);
     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(record.verifier)));
     const challenge=btoa(String.fromCharCode(...hash)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    const url=new URL('google-login/',record.redirect);url.hash=new URLSearchParams({ticket:result.launchTicket,challenge,flow:result.flowId,lang:['es','en','ro'].includes(language)?language:'en'}).toString();return url.href;
+    const url=new URL('google-login/',record.redirect);url.hash=new URLSearchParams({ticket:result.launchTicket,challenge,flow:result.flowId,lang:['es','en','ro','pt','fr'].includes(language)?language:'en'}).toString();return url.href;
   }
   async finishGoogleBroker(search,redirect,{allowLegacyRoot=false}={}) {
     const params=new URLSearchParams(search);if(!params.has('broker_code')&&!params.has('broker_error'))return false;

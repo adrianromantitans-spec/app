@@ -1,6 +1,6 @@
 import {currencyDigits,currencyStep} from './currencies.js?v=landing-51';
-import {openReceiptCrop,closeReceiptCrop,applyReceiptCrop} from './receipt-crop.js?v=signup-locale-2';
-import {tr,ui,locale} from './i18n.js?v=signup-locale-2';
+import {openReceiptCrop,closeReceiptCrop,applyReceiptCrop} from './receipt-crop.js?v=languages-pt-fr-1';
+import {tr,ui,locale} from './i18n.js?v=languages-pt-fr-1';
 import {readReceipt,parseReceipt} from './receipt-ocr.js?v=landing-51';
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setAutomaticValue(form,name,value) {

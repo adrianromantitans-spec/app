@@ -1,5 +1,5 @@
-import {landingCopy} from './landing-copy.js?v=screens-104';
-import {detectLanguage,languagePreferences,rememberLanguage} from './language.js?v=language-78';
+import {landingCopy} from './landing-copy.js?v=languages-pt-fr-1';
+import {detectLanguage,languagePreferences,rememberLanguage} from './language.js?v=languages-pt-fr-1';
 let currentLanguage=detectLanguage(languagePreferences());
 const languageSelect=document.querySelector('#landing-language');
 const header=document.querySelector('#site-header');
@@ -8,11 +8,11 @@ const toggle=document.querySelector('#menu-toggle');
 let activeStep='group';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function setShot(image,language){
- const name=image.dataset.appShot,base=new URL('./assets/landing/'+language+'-'+name,import.meta.url).href;
+ const name=image.dataset.appShot;language=['pt','fr'].includes(language)?'en':language;const base=new URL('./assets/landing/'+language+'-'+name,import.meta.url).href;
  const width=Number(image.getAttribute('width'))||393;
  const version=['activity','groups'].includes(name)?'screens-104':['expenses','group','groups','polls','tasks'].includes(name)?'covers-101':['home','house','friends'].includes(name)?'amount-100':'images-95';
  image.src=base+'.webp?v='+version;image.srcset=base+'.webp?v='+version+' '+width+'w, '+base+'-2x.webp?v='+version+' '+width*2+'w';
- if(image.dataset.alt)image.alt=landingCopy[language][image.dataset.alt];
+ if(image.dataset.alt)image.alt=landingCopy[currentLanguage][image.dataset.alt];
 }
 export function applyLanguage(language){
  if(!Object.hasOwn(landingCopy,language))return;
@@ -23,10 +23,10 @@ export function applyLanguage(language){
  document.querySelector('meta[property="og:title"]').content=copy.title;
  document.querySelector('meta[property="og:description"]').content=copy.description;
  document.querySelector('meta[property="og:image:alt"]').content=copy.heroAlt;
- document.querySelector('meta[property="og:locale"]').content={es:'es_ES',en:'en_GB',ro:'ro_RO'}[language];
+ document.querySelector('meta[property="og:locale"]').content={es:'es_ES',en:'en_GB',ro:'ro_RO',pt:'pt_BR',fr:'fr_FR'}[language];
  for(const image of document.querySelectorAll('[data-app-shot]'))setShot(image,language);
  for(const link of document.querySelectorAll('[data-app-link]')){const url=new URL('./app/',location.href);url.searchParams.set('lang',language);url.hash={signup:'registro',login:'acceso',open:''}[link.dataset.appLink]||'';link.href=url.href;}
- for(const link of document.querySelectorAll('[data-legal]'))link.href=new URL('./'+(link.dataset.legal==='privacy'?'privacy':'terms')+'/',location.href).href;
+ for(const link of document.querySelectorAll('[data-legal]'))link.href=new URL('./'+(['pt','fr','es','ro'].includes(language)?(link.dataset.legal==='privacy'?'privacidad/':'condiciones/')+language:(link.dataset.legal==='privacy'?'privacy':'terms'))+'/',location.href).href;
  languageSelect.value=language;
 }
 applyLanguage(currentLanguage);

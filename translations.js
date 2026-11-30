@@ -1,3 +1,4 @@
+import {localizeEnglish} from './additional-copy.js';
 // UI copy only. User content and persisted enum values are never translated.
 export const translations = {
   "Confirma tu correo": {"en": "Confirm your email", "ro": "Confirmă adresa de e-mail"},
@@ -2626,3 +2627,5 @@ export const translations = {
   "Cuenta eliminada. La cuenta anterior ha quedado deshabilitada.": {"en": "Account deleted. The old account has been disabled.", "ro": "Cont șters. Vechiul cont a fost dezactivat."},
   "El borrado desde la cuenta no está disponible. Escribe a support@divzplit.com para solicitar ayuda.": {"en": "Account deletion is unavailable. Email support@divzplit.com for help.", "ro": "Ștergerea contului nu este disponibilă. Scrie la support@divzplit.com pentru ajutor."}
 };
+
+for(const entry of Object.values(translations))for(const lang of ['pt','fr'])if(entry.en)entry[lang]=localizeEnglish(entry.en,lang);

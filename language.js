@@ -1,4 +1,6 @@
-export const supportedLanguages=['es','en','ro'];
+export const languageNames={es:'Español',en:'English',ro:'Română',pt:'Português (Brasil)',fr:'Français'};
+export const languageLocales={es:'es-ES',en:'en-GB',ro:'ro-RO',pt:'pt-BR',fr:'fr-FR'};
+export const supportedLanguages=['es','en','ro','pt','fr'];
 export function detectLanguage(preferences=[]){
  for(const preference of preferences){if(typeof preference!=='string')continue;const base=preference.toLowerCase().split(/[-_]/)[0];if(supportedLanguages.includes(base))return base;}
  return 'en';

@@ -1,5 +1,5 @@
 import {currencyScale,currencyDigits} from './currencies.js?v=landing-51';
-import {tr} from './i18n.js?v=signup-locale-2';
+import {tr} from './i18n.js?v=languages-pt-fr-1';
 
 // Zero means no budget; monetary amounts remain integer minor units.
 export function optionalBudget(value,currency='EUR') {

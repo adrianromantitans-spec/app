@@ -1,5 +1,5 @@
-import {tr,ui,locale} from './i18n.js?v=signup-locale-2';
-import {money} from './model.js?v=signup-locale-2';
+import {tr,ui,locale} from './i18n.js?v=languages-pt-fr-1';
+import {money} from './model.js?v=languages-pt-fr-1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={
  'tasks.reminder':'Recordatorio de tarea','polls.reminder':'Recordatorio de votación',

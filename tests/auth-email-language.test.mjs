@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 
 // Isolated browser locales exercise the actual outgoing signup request.
-for(const [preferences,expected] of [[['es-ES'],'es'],[['ro-RO'],'ro'],[['en-US'],'en'],[['fr-FR'],'en'],[['fr-FR','ro-RO'],'ro']]){
+for(const [preferences,expected] of [[['es-ES'],'es'],[['ro-RO'],'ro'],[['en-US'],'en'],[['fr-FR'],'fr'],[['pt-BR'],'pt'],[['de-DE'],'en'],[['de-DE','ro-RO'],'ro']]){
  test('confirmation email metadata follows app locale: '+preferences.join(', '),()=>{
   const script=`
    globalThis.window={};

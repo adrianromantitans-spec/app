@@ -1,4 +1,4 @@
-import {tr,ui,language} from './i18n.js?v=signup-locale-2';
+import {tr,ui,language} from './i18n.js?v=languages-pt-fr-1';
 export const TERMS_VERSION='2026-11-30.1';
 export const PRIVACY_VERSION='2026-11-30.1';
 export const SUPPORT_EMAIL='support@divzplit.com';

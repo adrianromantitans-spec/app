@@ -1,3 +1,4 @@
+import {localizeEnglish} from './additional-copy.js';
 export const landingCopy={
  es:{
   title:'DivZplit',description:'Organiza viajes, comparte gastos y lleva tus planes en grupo al siguiente nivel. Todo en un solo lugar.',
@@ -134,3 +135,11 @@ const featureCopy={
   }
 };
 for(const [language,copy] of Object.entries(featureCopy))Object.assign(landingCopy[language],copy);
+
+for(const lang of ['pt','fr'])landingCopy[lang]=Object.fromEntries(Object.entries(landingCopy.en).map(([key,value])=>[key,localizeEnglish(value,lang)]));
+
+Object.assign(landingCopy.es,{faq5Body:"DivZplit está disponible en español, inglés, rumano, portugués de Brasil y francés. Puedes elegir el idioma en esta página o en Cuenta."});
+Object.assign(landingCopy.en,{faq5Body:"DivZplit is available in English, Spanish, Romanian, Brazilian Portuguese and French. Choose your language on this page or in Account."});
+Object.assign(landingCopy.ro,{faq5Body:"DivZplit este disponibil în engleză, spaniolă, română, portugheză braziliană și franceză. Alege limba pe această pagină sau în Cont."});
+Object.assign(landingCopy.pt,{faq5Body:"O DivZplit está disponível em inglês, espanhol, romeno, português do Brasil e francês. Escolha seu idioma nesta página ou em Conta."});
+Object.assign(landingCopy.fr,{faq5Body:"DivZplit est disponible en anglais, espagnol, roumain, portugais du Brésil et français. Choisissez votre langue sur cette page ou dans Compte."});

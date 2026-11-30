@@ -16,6 +16,7 @@ export class NativeController{
  subscribe=listener=>{this.listeners.add(listener);return ()=>this.listeners.delete(listener);};
  update(fields){const changed=Object.hasOwn(fields,'user')&&fields.user?.id!==this.state.user?.id;this.state={...this.state,...(changed?groupLoadState:{}),...fields};for(const listener of this.listeners)listener();}
  get group(){return this.state.groups.find(g=>g.id===this.state.groupId)||this.state.groups[0]||null;}
+ legalURL(kind){if(!['privacy','terms'].includes(kind))throw new Error('Invalid legal document');const lang=this.i18n.language;return 'https://divzplit.com/'+(['es','ro','pt','fr'].includes(lang)?(kind==='privacy'?'privacidad/':'condiciones/')+lang+'/':kind+'/');}
  t(text){return nativeText(text,this.i18n.language||'es');}
  ui(strings,...values){return nativeTemplate(this.i18n.language||'es',strings,...values);}
  memberName(value){const member=typeof value==='object'?value:this.group?.members.find(m=>m.id===value||value===this.cloud.user?.id&&m.id==='you');return member?.id==='you'||member?.id===this.cloud.user?.id?this.t('Tú'):member?.name||this.t('Miembro');}
@@ -220,7 +221,7 @@ export class NativeController{
   const current=()=>!!actor&&this.cloud.user?.id===actor&&this.state.user?.id===actor&&!this.cloud.recovering;
   const pending=(this.pushRegistration||Promise.resolve()).catch(()=>{}).then(async()=>{
    if(!current()||!await eligible()||!current())return false;
-   await this.cloud.rpc('divzplit_register_native_push',{p_token:token,p_language:this.i18n.language});
+   await this.cloud.rpc('divzplit_register_native_push',{p_token:token,p_language:['es','en','ro'].includes(this.i18n.language)?this.i18n.language:'en'});
    return current();
   });this.pushRegistration=pending;return pending;
  }

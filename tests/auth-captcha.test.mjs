@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Cloud} from '../cloud.js';
 import {captchaText} from '../auth-captcha-copy.js';
-import {setLanguage} from '../i18n.js?v=signup-locale-2';
+import {setLanguage} from '../i18n.js?v=languages-pt-fr-1';
 const config={url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'};
 const json=(body,status=200)=>Response.json(body,{status});
 function fixture({proof=async()=>'fixture-challenge-token',reply}={}){

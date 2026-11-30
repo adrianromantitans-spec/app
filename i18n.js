@@ -1,10 +1,11 @@
-import {translations} from './translations.js?v=signup-code-1';
+import {translations} from './translations.js?v=languages-pt-fr-1';
 
-export {detectLanguage} from './language.js?v=language-78';
-import {detectLanguage,languagePreferences,rememberLanguage,supportedLanguages} from './language.js?v=language-78';
+export {detectLanguage} from './language.js?v=languages-pt-fr-1';
+import {detectLanguage,languagePreferences,rememberLanguage,supportedLanguages,languageNames,languageLocales} from './language.js?v=languages-pt-fr-1';
 function resolveLocale(preferences,language){
+ if(language==='pt')return 'pt-BR';
  for(const preference of preferences){if(typeof preference!=='string'||preference.toLowerCase().split(/[-_]/)[0]!==language)continue;try{if(Intl.DateTimeFormat.supportedLocalesOf([preference]).length)return preference;}catch{/* use a valid locale below */}}
- return {es:'es-ES',en:'en-GB',ro:'ro-RO'}[language];
+ return languageLocales[language]||'en-GB';
 }
 const preferences=languagePreferences();
 export let language=detectLanguage(preferences);
@@ -14,22 +15,22 @@ export function setLanguage(selection){
  const saved=rememberLanguage(selection);
  const preferences=selection==='auto'?(navigator.languages?.length?[...navigator.languages]:[navigator.language]):[selection,...languagePreferences()];
  language=detectLanguage(preferences);locale=resolveLocale(preferences,language);
- languageName={es:'español',en:'English',ro:'română'}[language];
+ languageName=languageNames[language]||'English';
  return saved;
 }
-export let languageName={es:'español',en:'English',ro:'română'}[language];
+export let languageName=languageNames[language]||'English';
 const slot=/__DZ_SLOT_\d+__/g;
 function translateText(input) {
   if(language==='es')return input;
   const leading=input.match(/^\s*/)[0],trailing=input.match(/\s*$/)[0];const core=input.trim();if(!core)return input;
   const tokens=[];const key=core.replace(slot,value=>`{${tokens.push(value)-1}}`);
-  const translated=translations[key]?.[language];
+  const translated=translations[key]?.[language]??translations[key]?.en;
   if(translated!==undefined)return leading+translated.replace(/\{(\d+)\}/g,(_,i)=>tokens[i]??`{${i}}`)+trailing;
   // Icons and dynamic values remain opaque. Translate only the surrounding static copy.
   return input.split(/(__DZ_SLOT_\d+__)/).map(part=>{
     if(/^__DZ_SLOT_\d+__$/.test(part))return part;
     const text=part.trim();if(!text)return part;
-    const value=translations[text]?.[language];return value===undefined?part:part.slice(0,part.indexOf(text))+value+part.slice(part.indexOf(text)+text.length);
+    const value=translations[text]?.[language]??translations[text]?.en;return value===undefined?part:part.slice(0,part.indexOf(text))+value+part.slice(part.indexOf(text)+text.length);
   }).join('');
 }
 const escapeText=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
