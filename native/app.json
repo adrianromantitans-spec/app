@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "DivZplit",
+    "slug": "divzplit-native",
+    "owner": "adrianroman",
+    "android": {
+      "package": "com.divzplit.app"
+    }
+  }
+}

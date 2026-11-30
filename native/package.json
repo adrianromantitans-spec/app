@@ -3,6 +3,7 @@
   "version": "1.2.0-native.21",
   "private": true,
   "scripts": {
+    "eas-build-pre-install": "node scripts/verify-eas-upload-key.cjs",
     "start": "react-native start",
     "bundle:android": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output .build/index.android.bundle --assets-dest .build/assets",
     "test": "node --test tests/*.test.mjs"
