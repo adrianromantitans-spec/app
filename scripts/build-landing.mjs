@@ -44,7 +44,7 @@ const html=`<!doctype html>
  <script defer src="./vendor/landing-motion/ScrollTrigger.min.js"></script>
  <script defer src="./vendor/landing-motion/lenis.min.js"></script>
  <script type="module" src="./landing.js?v=immersive-1"></script>
- <script type="module" src="./landing-motion.js?v=immersive-1"></script>
+ <script type="module" src="./landing-motion.js?v=immersive-2"></script>
 </head>
 <body>
  <a class="skip-link" href="#main" data-copy="skip">${c.skip}</a>
