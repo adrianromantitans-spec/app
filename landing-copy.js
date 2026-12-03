@@ -143,3 +143,22 @@ Object.assign(landingCopy.en,{faq5Body:"DivZplit is available in English, Spanis
 Object.assign(landingCopy.ro,{faq5Body:"DivZplit este disponibil în engleză, spaniolă, română, portugheză braziliană și franceză. Alege limba pe această pagină sau în Cont."});
 Object.assign(landingCopy.pt,{faq5Body:"O DivZplit está disponível em inglês, espanhol, romeno, português do Brasil e francês. Escolha seu idioma nesta página ou em Conta."});
 Object.assign(landingCopy.fr,{faq5Body:"DivZplit est disponible en anglais, espagnol, roumain, portugais du Brésil et français. Choisissez votre langue sur cette page ou dans Compte."});
+
+const sceneKeys = [
+ 'motionTitle','motionScroll','motionProblem','motionGroup','motionGroupNote','motionExpense','motionExpenseNote',
+ 'motionSplit','motionSplitNote','motionSettle','motionReminder','motionEnd','motionDinner','motionHome','motionTrip',
+ 'motionSettled','motionPending','motionRent','motionNotice','motionPlaySoon','motionAppStoreSoon','motionClose',
+];
+const sceneCopy = {
+ en: ['Shared expenses','Scroll to explore','Who paid for what?','Create a group','Home · 4 people','Add an expense','Dinner · €48 split four ways','Split the costs','Totals by category','Settle up','Reminders','All square','Dinner','Home','Trip','All settled','Outstanding balance: €0.00','Rent is due tomorrow','Nora added an expense','Coming soon on Google Play','Coming soon on the App Store','Close'],
+ es: ['Gastos en grupo','Desliza para explorar','¿Quién pagó qué?','Crea un grupo','Casa · 4 personas','Añade un gasto','Cena · 48 € entre cuatro','Divide los gastos','El total por categorías','Salda las cuentas','Recordatorios','Cuentas al día','Cena','Casa','Viaje','Todo saldado','Saldo pendiente: 0,00 €','El alquiler vence mañana','Nora ha añadido un gasto','Próximamente en Google Play','Próximamente en App Store','Cerrar'],
+ ro: ['Cheltuieli de grup','Derulează pentru a explora','Cine a plătit și ce?','Creează un grup','Casă · 4 persoane','Adaugă o cheltuială','Cină · 48 € împărțiți la patru','Împarte cheltuielile','Totaluri pe categorii','Achită datoriile','Mementouri','Conturi la zi','Cină','Casă','Călătorie','Totul este achitat','Sold de achitat: 0,00 €','Chiria este scadentă mâine','Nora a adăugat o cheltuială','În curând pe Google Play','În curând în App Store','Închide'],
+ pt: ['Despesas em grupo','Role para explorar','Quem pagou o quê?','Crie um grupo','Casa · 4 pessoas','Adicione uma despesa','Jantar · € 48 divididos entre quatro','Divida as despesas','Totais por categoria','Acerte as contas','Lembretes','Contas em dia','Jantar','Casa','Viagem','Tudo acertado','Saldo em aberto: € 0,00','O aluguel vence amanhã','Nora adicionou uma despesa','Em breve no Google Play','Em breve na App Store','Fechar'],
+ fr: ['Dépenses en groupe','Faites défiler pour explorer','Qui a payé quoi ?','Créez un groupe','Maison · 4 personnes','Ajoutez une dépense','Dîner · 48 € à quatre','Partagez les dépenses','Totaux par catégorie','Réglez les comptes','Rappels','Comptes à jour','Dîner','Maison','Voyage','Tout est réglé','Solde restant : 0,00 €','Le loyer est dû demain','Nora a ajouté une dépense','Bientôt sur Google Play','Bientôt sur l’App Store','Fermer'],
+};
+for (const [language, values] of Object.entries(sceneCopy)) {
+ Object.assign(landingCopy[language], Object.fromEntries(sceneKeys.map((key, index) => [key, values[index]])));
+}
+
+const deletionCopy = {en:'Delete account',es:'Eliminar cuenta',ro:'Șterge contul',pt:'Excluir conta',fr:'Supprimer le compte'};
+for (const [language, label] of Object.entries(deletionCopy)) landingCopy[language].accountDeletion = label;
