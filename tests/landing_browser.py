@@ -11,16 +11,28 @@ with sync_playwright() as p:
   page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
   page.on('request',lambda request:calls.append(request.url) if '.supabase.co' in request.url else None)
   page.goto(BASE);page.evaluate('document.fonts.ready');expect(page.locator('html')).to_have_attribute('lang','en');expect(page.locator('h1')).to_have_text('Shared expenses');page.locator('#landing-language').select_option(language);expect(page.locator('html')).to_have_attribute('lang',language);expect(page.locator('h1')).to_contain_text(headline);expect(page).to_have_title('DivZplit')
-  assert page.locator('.feature-card').count()==6 and page.locator('.faq-item').count()==5
+  assert page.locator('.faq-item').count()==5
   assert page.locator('link[rel=canonical]').get_attribute('href')=='https://divzplit.com/'
   assert '/app/' in page.locator('.nav-actions [data-app-link=signup]').get_attribute('href')
-  stories=page.locator('.feature-story');assert stories.count()==7
-  shots=stories.locator('img[data-app-shot]').evaluate_all('(items)=>items.map(i=>i.dataset.appShot)');assert len(set(shots))==7 and set(shots)=={'activity','shopping','polls','currency','groups','tasks','budget'}
-  image_language=language if language in ['es','ro'] else 'en'
-  assert all(image_language+'-'+shot in stories.locator('img').nth(i).get_attribute('src') for i,shot in enumerate(shots))
+  assert page.locator('main img:not(#immersive img)').count()==0
   page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible()
-  page.locator('#como-funciona').scroll_into_view_if_needed();page.locator('[data-step=expense]').click();expect(page.locator('.step-image')).to_have_attribute('data-app-shot','expense');assert image_language+'-expense' in page.locator('.step-image').get_attribute('src')
-  page.locator('[data-step=settlements]').click();expect(page.locator('.step-image')).to_have_attribute('data-app-shot','settlements')
+  page.locator('#como-funciona').scroll_into_view_if_needed()
+  currency=lambda cents: page.evaluate("(cents)=>new Intl.NumberFormat({en:'en-GB',es:'es-ES',ro:'ro-RO',pt:'pt-BR',fr:'fr-FR'}[document.documentElement.lang],{style:'currency',currency:'EUR'}).format(cents/100)",cents).replace('\xa0',' ')
+  expect(page.locator('#demo-share')).to_have_text(currency(1200))
+  page.locator('#demo-expense button[type=submit]').click()
+  expect(page.locator('#demo-balance')).to_have_text(currency(30200))
+  page.locator('.demo-options label').first.click()
+  page.locator('#demo-amount').fill('20,01')
+  expect(page.locator('#demo-share')).to_have_text(currency(1001))
+  page.locator('#demo-expense button[type=submit]').click()
+  expect(page.locator('#demo-balance')).to_have_text(currency(31200))
+  page.locator('#demo-amount').fill('0')
+  page.locator('#demo-expense button[type=submit]').click()
+  expect(page.locator('#demo-amount')).to_have_attribute('aria-invalid','true')
+  assert page.locator('.demo-history li').count()==2
+  page.locator('.demo-reset').click()
+  expect(page.locator('#demo-balance')).to_have_text(currency(26600))
+  expect(page.locator('.demo-history')).to_be_hidden()
   for width in [320,393,768,1024,1440]:
    page.set_viewport_size({'width':width,'height':852});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(locale,width)
   page.set_viewport_size({'width':393,'height':852});page.evaluate('scrollTo(0,0)');page.locator('#menu-toggle').click();expect(page.locator('#menu-toggle')).to_have_attribute('aria-expanded','true');expect(page.locator('#main-navigation')).to_be_visible();page.keyboard.press('Escape');expect(page.locator('#menu-toggle')).to_have_attribute('aria-expanded','false')
@@ -33,7 +45,7 @@ with sync_playwright() as p:
   assert page.locator('.experience .launch-store').count()==0 and page.locator('.final-section .launch-store').count()==2
   assert page.locator('[data-legal=deletion]').get_attribute('href').endswith('/delete-account/' if language=='en' else '/eliminar-cuenta/'+language+'/')
   assert calls==[],calls
-  c.close();print('PASS landing',language,'responsive, native FAQ, interactive steps, real images, menu, reduced motion and no backend requests')
+  c.close();print('PASS landing',language,'responsive, native FAQ, interactive preview calculator, photos only in the opening, menu, reduced motion and no backend requests')
  # Explicit selection is reused by the actual application.
  c=browser.new_context(locale='es-ES',viewport={'width':1200,'height':900},reduced_motion='reduce')
  c.route('**/config.js',lambda route:route.fulfill(content_type='text/javascript',body="export const cloudConfig={url:'https://nexo-test.supabase.co',publishableKey:'sb_publishable_fixture'};"))
