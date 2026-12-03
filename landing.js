@@ -1,6 +1,6 @@
-import {landingCopy} from './landing-copy.js?v=languages-pt-fr-1';
-import {detectLanguage,languagePreferences,rememberLanguage} from './language.js?v=languages-pt-fr-1';
-let currentLanguage=detectLanguage(languagePreferences());
+import {landingCopy} from './landing-copy.js?v=immersive-1';
+import {detectLanguage,languageSelection,rememberLanguage} from './language.js?v=languages-pt-fr-1';
+let currentLanguage=detectLanguage([new URL(location.href).searchParams.get('lang'),languageSelection(),'en']);
 const languageSelect=document.querySelector('#landing-language');
 const header=document.querySelector('#site-header');
 const menu=document.querySelector('#main-navigation');
@@ -10,7 +10,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function setShot(image,language){
  const name=image.dataset.appShot;language=['pt','fr'].includes(language)?'en':language;const base=new URL('./assets/landing/'+language+'-'+name,import.meta.url).href;
  const width=Number(image.getAttribute('width'))||393;
- const version=['activity','groups'].includes(name)?'screens-104':['expenses','group','groups','polls','tasks'].includes(name)?'covers-101':['home','house','friends'].includes(name)?'amount-100':'images-95';
+ const version='immersive-1';
  image.src=base+'.webp?v='+version;image.srcset=base+'.webp?v='+version+' '+width+'w, '+base+'-2x.webp?v='+version+' '+width*2+'w';
  if(image.dataset.alt)image.alt=landingCopy[currentLanguage][image.dataset.alt];
 }
@@ -26,8 +26,14 @@ export function applyLanguage(language){
  document.querySelector('meta[property="og:locale"]').content={es:'es_ES',en:'en_GB',ro:'ro_RO',pt:'pt_BR',fr:'fr_FR'}[language];
  for(const image of document.querySelectorAll('[data-app-shot]'))setShot(image,language);
  for(const link of document.querySelectorAll('[data-app-link]')){const url=new URL('./app/',location.href);url.searchParams.set('lang',language);url.hash={signup:'registro',login:'acceso',open:''}[link.dataset.appLink]||'';link.href=url.href;}
- for(const link of document.querySelectorAll('[data-legal]'))link.href=new URL('./'+(['pt','fr','es','ro'].includes(language)?(link.dataset.legal==='privacy'?'privacidad/':'condiciones/')+language:(link.dataset.legal==='privacy'?'privacy':'terms'))+'/',location.href).href;
+ const paths={privacy:['privacy','privacidad'],terms:['terms','condiciones'],deletion:['delete-account','eliminar-cuenta']};
+ for(const link of document.querySelectorAll('[data-legal]')){
+  const [english,localized]=paths[link.dataset.legal];
+  const path=language==='en'?english:localized+'/'+language;
+  link.href=new URL('./'+path+'/',location.href).href;
+ }
  languageSelect.value=language;
+ document.dispatchEvent(new Event('landing-language-changed'));
 }
 applyLanguage(currentLanguage);
 languageSelect.addEventListener('change',()=>{const language=languageSelect.value;rememberLanguage(language);applyLanguage(language);const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url.pathname+url.search+url.hash);});
@@ -47,3 +53,12 @@ if('IntersectionObserver' in window&&!reduced.matches){
  const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.remove('is-waiting');entry.target.classList.add('is-visible');observer.unobserve(entry.target);}},{threshold:.08});
  for(const element of document.querySelectorAll('.reveal')){if(element.getBoundingClientRect().top>innerHeight){element.classList.add('is-waiting');observer.observe(element);}}
 }
+
+const storeDialog=document.querySelector('#store-info');
+for(const button of document.querySelectorAll('.launch-store'))button.addEventListener('click',()=>{
+ const title=button.dataset.store==='apple'?'motionAppStoreSoon':'motionPlaySoon';
+ const heading=storeDialog.querySelector('h2');
+ heading.dataset.copy=title;
+ heading.textContent=landingCopy[currentLanguage][title];
+ storeDialog.showModal();
+});

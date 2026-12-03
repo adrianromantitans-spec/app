@@ -10,7 +10,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/landing';OUT.mkdir(exist_ok=True)
 BASE=os.environ.get('NEXO_URL','http://127.0.0.1:3030/app/')
 OWNER='11111111-1111-4111-8111-111111111111'
-MEMBERS=[{'id':OWNER,'name':'Alex','initials':'AL','color':'purple'},{'id':'22222222-2222-4222-8222-222222222222','name':'Nora','initials':'NO','color':'pink'},{'id':'33333333-3333-4333-8333-333333333333','name':'Dani','initials':'DA','color':'blue'},{'id':'44444444-4444-4444-8444-444444444444','name':'Lucía','initials':'LU','color':'orange'}]
+MEMBERS=[{'id':OWNER,'name':'Alex','initials':'AL','color':'purple'},{'id':'22222222-2222-4222-8222-222222222222','name':'Nora','initials':'NO','color':'pink'},{'id':'33333333-3333-4333-8333-333333333333','name':'Dani','initials':'DA','color':'blue'},{'id':'44444444-4444-4444-8444-444444444444','name':'Maya','initials':'MY','color':'orange'}]
 COPY={
 'es':{'trip':'Escapada a Lisboa','home':'Nuestra casa','friends':'Planes con amigos','dinner':'Cena en Alfama','tram':'Tranvía y miradores','stay':'Apartamento en Lisboa','breakfast':'Desayuno juntos','museum':'Entradas al museo','rent':'Alquiler de noviembre','food':'Compra de la semana','taxi':'Taxi de vuelta','new':'Escapada a Sevilla','newPlace':'Sevilla, España','expense':'Cena del viernes'},
 'en':{'trip':'Lisbon weekend','home':'Our place','friends':'Plans with friends','dinner':'Dinner in Alfama','tram':'Tram and viewpoints','stay':'Apartment in Lisbon','breakfast':'Breakfast together','museum':'Museum tickets','rent':'November rent','food':'Weekly groceries','taxi':'Taxi home','new':'Weekend in Seville','newPlace':'Seville, Spain','expense':'Friday dinner'},
