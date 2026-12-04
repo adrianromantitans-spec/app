@@ -14,26 +14,11 @@
 #immersive .orbit i:nth-child(3){inset:13% 28%;transform:rotate(54deg);opacity:.6}
 #immersive .star{position:absolute;width:5px;height:5px;border-radius:50%;background:#9363ce;box-shadow:0 0 15px 3px #aa66fc52}
 #immersive .star-one{top:29%;left:29%}.star-two{top:64%;left:75%;width:3px;height:3px}.star-three{top:25%;left:77%;width:2px;height:2px}
-#immersive .phone-anchor{position:absolute;z-index:2;left:50%;top:51%;transform:translate(-50%,-50%);width:clamp(170px,30vmin,284px);aspect-ratio:.465;perspective:1150px}
+#immersive .phone-anchor{position:absolute;z-index:2;left:50%;top:51%;transform:translate(-50%,-50%);width:clamp(170px,31vmin,300px);aspect-ratio:1206 / 2622;perspective:1150px}
 #immersive .scene-device{height:100%;width:100%;transform-style:preserve-3d;will-change:transform,opacity}
-#immersive .phone-hardware{height:100%;border-radius:15% / 7.5%;padding:7px;position:relative;background:linear-gradient(116deg,#a08dac,#fff6ff 15%,#b4a1bf 28%,#61546a 44%,#c2afcc 72%,#fbf3ff 84%,#93819f);box-shadow:0 35px 75px #56358046,0 0 48px #f7f1ff88,inset 0 0 0 1px #fff9}
-#immersive .phone-glass{height:100%;container-type:inline-size;position:relative;border-radius:12.5% / 6.2%;overflow:hidden;isolation:isolate;border:2px solid #110b17;background:#f2f2f7;box-shadow:0 0 0 2px #191120}
-#immersive .phone-glass::after{position:absolute;z-index:8;inset:0;content:"";background:linear-gradient(128deg,#fff3,transparent 25%,transparent 79%,#e5d0fd22);pointer-events:none}
-#immersive .side-buttons{position:absolute;right:-2px;top:28%;height:13%;width:3px;border-radius:4px;background:linear-gradient(#d7bde3,#584963)}
-#immersive .screen{position:absolute;left:0;top:4.7%;width:100%;height:95.3%;object-fit:cover;object-position:center top;opacity:0}
+#immersive .scene-artwork{position:relative;height:100%;isolation:isolate;border-radius:clamp(10px,1.4vw,18px);overflow:hidden;background:#eee6fc;box-shadow:0 30px 72px #56358046}
+#immersive .screen{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
 #immersive .screen.is-initial{opacity:1}
-#immersive .camera{position:absolute;left:50%;top:1.6%;transform:translateX(-50%);z-index:10;width:23%;height:2.6%;min-height:8px;border-radius:20px;background:#0e0912;box-shadow:inset -4px 0 6px #343347}
-#immersive .camera::after{content:"";position:absolute;right:13%;top:33%;width:10%;aspect-ratio:1;border-radius:50%;background:#33334b}
-#immersive .phone-overlay{position:absolute;z-index:5;opacity:0}
-#immersive .typed-amount{left:5.7%;width:38%;top:38.7%;height:5.7%;border-radius:0;background:#fdfcff;color:#241a35;display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:0;font-weight:800;font-size:12cqw;font-variant-numeric:tabular-nums}
-#immersive .activity-chart{left:29%;top:65.45%;transform:translate(-50%,-50%);width:38.3%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;filter:drop-shadow(0 3px 8px transparent)}
-#immersive .activity-chart span{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#9d67ec 0 min(var(--turn,0deg),183deg),#8654d4 0 clamp(183deg,var(--turn,0deg),314deg),#693fd4 0 clamp(314deg,var(--turn,0deg),360deg),#eee5f9 0)}
-#immersive .activity-chart span::after{content:"";position:absolute;inset:14%;border-radius:50%;background:#fff}
-html[lang=ro] #immersive .activity-chart{top:68.5%}
-#immersive .activity-chart b{position:relative;font-size:4.7cqw}
-#immersive .settled{left:7%;right:7%;top:44%;border-radius:16px;background:#e6ffe9;color:#1b513c;padding:12px;text-align:center;display:grid;gap:4px}
-#immersive .settled span{margin:auto;display:grid;place-items:center;width:25px;height:25px;background:#c1f0d7;border-radius:50%;font-weight:800}
-#immersive .settled b{font-size:.94rem}.settled small{font-size:.7rem}
 #immersive .foreground{z-index:4}
 #immersive .sticker,#immersive .coin,#immersive .debt-flash{position:absolute;opacity:0;will-change:transform,opacity}
 #immersive .sticker{display:flex;align-items:center;gap:9px;min-width:0;padding:clamp(8px,1.2vw,15px);border:1px solid #ffffffea;border-radius:clamp(13px,1.65vw,22px);background:linear-gradient(135deg,#ffffffda,#eee2f9b9),#ffffff74;backdrop-filter:blur(16px);box-shadow:0 15px 45px #5538782e;color:#321b49}
@@ -82,7 +67,7 @@ html[lang=ro] #immersive .activity-chart{top:68.5%}
  #immersive .copy :is(h1,h2){max-width:none;font-size:clamp(2rem,8.5vw,3.8rem)}
  #immersive .copy p{margin-top:7px}
  #immersive .scroll-hint{margin-top:8px}
- #immersive .phone-anchor{top:60%;width:clamp(155px,47vw,216px)}
+ #immersive .phone-anchor{top:60%;width:clamp(155px,52vw,228px)}
  #immersive .orbit{top:60%;width:105vw}
  #immersive .light-left{top:55%}
  #immersive .notice-one{left:45%;top:45%;transform:translateX(-35%)}
@@ -97,7 +82,7 @@ html[lang=ro] #immersive .activity-chart{top:68.5%}
  to{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:no-preference){
- #immersive.is-animated .phone-hardware{animation:landing-phone-rise 1.05s cubic-bezier(.16,.76,.22,1) both}
+ #immersive.is-animated .scene-artwork{animation:landing-phone-rise 1.05s cubic-bezier(.16,.76,.22,1) both}
 }
 .launch-stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
 .launch-store{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 15px;border:1px solid #fff9;border-radius:100px;background:#ffffffed;color:#3e1b64;font-size:.875rem;font-weight:800;transition:background .22s,transform .15s}

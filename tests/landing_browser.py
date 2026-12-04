@@ -40,7 +40,7 @@ with sync_playwright() as p:
   for section in page.locator('main>section').all():section.scroll_into_view_if_needed()
   page.evaluate("Promise.all([...document.querySelectorAll('img[src]')].map(i=>{i.loading='eager';return i.decode();}))")
   assert page.locator('img[src]').evaluate_all('(images)=>images.every(i=>i.complete&&i.naturalWidth>0)')
-  assert page.locator('#immersive .phone-hardware').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
+  assert page.locator('#immersive .scene-artwork').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
   assert page.locator('.experience h1').count()==1
   assert page.locator('.experience .launch-store').count()==0 and page.locator('.final-section .launch-store').count()==2
   assert page.locator('[data-legal=deletion]').get_attribute('href').endswith('/delete-account/' if language=='en' else '/eliminar-cuenta/'+language+'/')
@@ -54,13 +54,13 @@ with sync_playwright() as p:
  page.locator('.nav-actions [data-app-link=signup]').click();assert '/app/' in page.url and page.url.endswith('#registro');expect(page.locator('html')).to_have_attribute('lang','ro');expect(page.locator('input[name=email]')).to_be_visible();assert page.locator('#account-form a[href*="/privacidad/ro/"]').get_attribute('href').endswith('/privacidad/ro/')
  assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete&&i.naturalWidth>0)')
  c.close();print('PASS explicit language and registration route are shared with app; app assets and legal URLs remain valid')
- c=browser.new_context(java_script_enabled=False,viewport={'width':393,'height':852});page=c.new_page();page.goto(BASE);expect(page.locator('html')).to_have_attribute('lang','en');expect(page.locator('h1')).to_contain_text('Shared expenses');expect(page).to_have_title('DivZplit');assert page.locator('link[rel=icon]').get_attribute('href')=='./assets/app-icon-192.png';assert page.locator('link[rel=icon]').get_attribute('sizes')=='192x192';page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible();assert page.locator('.nav-actions [data-app-link=signup]').get_attribute('href')=='./app/#registro';c.close()
+ c=browser.new_context(java_script_enabled=False,viewport={'width':393,'height':852});page=c.new_page();page.goto(BASE);expect(page.locator('html')).to_have_attribute('lang','en');expect(page.locator('h1')).to_contain_text('Shared expenses');expect(page).to_have_title('DivZplit');assert page.locator('link[rel=icon]').get_attribute('href').split('?')[0]=='./assets/app-icon-192.png';assert page.locator('link[rel=icon]').get_attribute('sizes')=='192x192';page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible();assert page.locator('.nav-actions [data-app-link=signup]').get_attribute('href')=='./app/#registro';c.close()
  print('PASS English marketing content and PNG favicon, calls to action and FAQ work without JavaScript')
  # The animated stage shares the official header and leaves the rest of the landing reachable.
  c=browser.new_context(locale='es-ES',viewport={'width':390,'height':844})
  page=c.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(BASE);expect(page.locator('#immersive')).to_have_class('experience is-animated')
- for index,shot in enumerate(['groups','groups','group','expense','activity','house','house','groups']):
+ for index,shot in enumerate(['split-expenses','split-your-way','create-a-group','add-expenses','track-spending','settle-up','split-expenses','group-settings']):
   page.evaluate("""index=>{
    const hero=document.querySelector('#immersive'), stage=hero.querySelector('.stage'), chapter=hero.querySelectorAll('.chapter')[index];
    window.scrollTo({top:Math.min(hero.offsetHeight-stage.offsetHeight,chapter.offsetTop+chapter.offsetHeight*.63),behavior:'instant'});
