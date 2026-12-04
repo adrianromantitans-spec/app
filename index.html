@@ -5,26 +5,26 @@
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="theme-color" content="#fcfaff">
  <meta name="referrer" content="no-referrer">
- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JnjLQELiG89XKlGZnj/MMrtw3ONI5JJYQwbe/gJb6LM='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kwH0xezAWI4ZYTR9XyrKHJnTpR5GVX0kBpzgYNxr05A='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
  <script src="./landing-route.js?v=google-broker-1-landing-51"></script>
  <title>DivZplit</title>
  <meta name="description" content="Organize trips, share expenses and take your group plans to the next level. All in one place.">
  <link rel="canonical" href="https://divzplit.com/">
  <meta property="og:type" content="website"><meta property="og:site_name" content="DivZplit"><meta property="og:locale" content="en_GB">
  <meta property="og:title" content="DivZplit"><meta property="og:description" content="Organize trips, share expenses and take your group plans to the next level. All in one place."><meta property="og:url" content="https://divzplit.com/">
- <meta property="og:image" content="https://divzplit.com/assets/landing/share.webp?v=amount-100"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DivZplit: shared expenses and group plans">
+ <meta property="og:image" content="https://divzplit.com/assets/landing/divzplit-share.webp"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="686"><meta property="og:image:alt" content="DivZplit: shared expenses and group plans">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" href="./assets/app-icon-192.png?v=brand-2026" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=brand-2026">
  <link rel="preload" href="./assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="stylesheet" href="./landing.css?v=visual-54">
- <link rel="stylesheet" href="./landing-motion.css?v=immersive-1">
+ <link rel="stylesheet" href="./landing-motion.css?v=app-artwork-1">
  <link rel="stylesheet" href="./landing-demo.css?v=interactive-demo-1">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DivZplit","url":"https://divzplit.com/app/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["es","en","ro","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://divzplit.com/assets/landing/share.webp?v=amount-100"}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DivZplit","url":"https://divzplit.com/app/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["es","en","ro","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://divzplit.com/assets/landing/divzplit-share.webp"}</script>
  <script defer src="./vendor/landing-motion/gsap.min.js"></script>
  <script defer src="./vendor/landing-motion/ScrollTrigger.min.js"></script>
  <script defer src="./vendor/landing-motion/lenis.min.js"></script>
  <script type="module" src="./landing.js?v=interactive-demo-1"></script>
- <script type="module" src="./landing-motion.js?v=immersive-2"></script>
+ <script type="module" src="./landing-motion.js?v=app-artwork-1"></script>
 </head>
 <body>
  <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
@@ -46,19 +46,14 @@
         </div>
         <div class="phone-anchor" aria-hidden="true">
           <div class="scene-device">
-            <div class="phone-hardware">
-              <div class="side-buttons"></div>
-              <div class="phone-glass">
-                <img class="screen screen-plans is-initial" src="./assets/landing/en-groups.webp?v=immersive-1" data-scene-shot="groups" alt="" width="393" height="852" fetchpriority="high">
-                <img class="screen screen-group" data-scene-shot="house" alt="" width="393" height="852" decoding="async">
-                <img class="screen screen-create" data-scene-shot="group" alt="" width="393" height="852" decoding="async">
-                <img class="screen screen-expense" data-scene-shot="expense" alt="" width="393" height="852" decoding="async">
-                <img class="screen screen-activity" data-scene-shot="activity" alt="" width="393" height="852" decoding="async">
-                <div class="phone-overlay typed-amount"><span id="written-amount">0.00</span></div>
-                <div class="phone-overlay activity-chart"><span></span><b data-chart-total>478.00</b></div>
-                <div class="phone-overlay settled"><span aria-hidden="true">✓</span><b data-copy="motionSettled">All settled</b><small data-copy="motionPending">Outstanding balance: €0.00</small></div>
-                <i class="camera"></i>
-              </div>
+            <div class="scene-artwork">
+              <img class="screen is-initial" data-scene-shot="split-expenses" src="./assets/landing/app-split-expenses.webp" fetchpriority="high" alt="" width="660" height="1435">
+              <img class="screen" data-scene-shot="split-your-way" decoding="async" alt="" width="660" height="1435">
+              <img class="screen" data-scene-shot="create-a-group" decoding="async" alt="" width="660" height="1435">
+              <img class="screen" data-scene-shot="add-expenses" decoding="async" alt="" width="660" height="1435">
+              <img class="screen" data-scene-shot="track-spending" decoding="async" alt="" width="660" height="1435">
+              <img class="screen" data-scene-shot="settle-up" decoding="async" alt="" width="660" height="1435">
+              <img class="screen" data-scene-shot="group-settings" decoding="async" alt="" width="660" height="1435">
             </div>
           </div>
         </div>
