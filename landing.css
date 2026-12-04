@@ -23,7 +23,7 @@ html[lang=ro] .hero h1{font-size:clamp(43px,4.5vw,65px);letter-spacing:-2.8px}ht
 @media(max-width:960px){.nav-links>a{font-size:13px}}
 @media(max-width:480px){.feature-card{min-height:265px}.feature-card p{font-size:12px;line-height:1.8}.feature-card h3{font-size:15px}.scenario-copy p{font-size:12px;line-height:1.8}.scenario-card,.scenario-shot{min-height:255px}.hero-note{font-size:10px}.screen-caption{font-size:9px}.how-visual figcaption{font-size:9px}.footer-bottom{font-size:10px}.step-copy>span{font-size:11px}}
 
-.brand-logo{width:40px;height:40px;object-fit:contain;flex-shrink:0;margin-right:10px}@media(max-width:720px){.brand-logo{width:34px;height:34px;margin-right:8px}}
+.brand-logo{width:40px;height:40px;border-radius:26%;object-fit:contain;flex-shrink:0;margin-right:10px}@media(max-width:720px){.brand-logo{width:34px;height:34px;margin-right:8px}}
 
 /* Distinct real app screens, alternating with the existing visual language. */
 .feature-stories{display:grid;gap:62px;margin-top:45px}

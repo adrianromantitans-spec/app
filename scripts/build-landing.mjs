@@ -6,7 +6,7 @@ const esc=value=>String(value).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>
 const text=(key,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-copy="${key}">${esc(c[key])}</${tag}>`;
 const paths={arrow:'M5 12h14m-5-5 5 5-5 5',menu:'M4 6h16M4 12h16M4 18h16'};
 const icon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
-const brand=`<img class="brand-logo" src="./assets/divzplit-logo.svg" alt="" width="40" height="40"><span class="wordmark">Div<span>Z</span>plit<span>.</span></span>`;
+const brand=`<img class="brand-logo" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="40" height="40"><span class="wordmark">Div<span>Z</span>plit<span>.</span></span>`;
 const cta=()=>`<a class="button button-small button-primary" data-app-link="signup" href="./app/#registro">${text('start')}${icon('arrow')}</a>`;
 const scenarios=['travel','house','friends'].map(kind=>`<article>${text(kind+'Title','h3')}${text(kind+'Body','p')}</article>`).join('');
 const questions=[1,2,3,4,5].map(i=>`<details class="faq-item"><summary>${text('faq'+i)}<span class="faq-plus" aria-hidden="true">+</span></summary>${text('faq'+i+'Body','p')}</details>`).join('');
@@ -28,9 +28,9 @@ const html=`<!doctype html>
  <meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="https://divzplit.com/">
  <meta property="og:image" content="https://divzplit.com/assets/landing/share.webp?v=amount-100"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DivZplit: shared expenses and group plans">
  <meta name="twitter:card" content="summary_large_image">
- <link rel="icon" href="./assets/app-icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=visual-53">
+ <link rel="icon" href="./assets/app-icon-192.png?v=brand-2026" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=brand-2026">
  <link rel="preload" href="./assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
- <link rel="stylesheet" href="./landing.css?v=visual-53">
+ <link rel="stylesheet" href="./landing.css?v=visual-54">
  <link rel="stylesheet" href="./landing-motion.css?v=immersive-1">
  <link rel="stylesheet" href="./landing-demo.css?v=interactive-demo-1">
  <script type="application/ld+json">${ld}</script>
@@ -87,8 +87,8 @@ const html=`<!doctype html>
           <div class="sticker debt debt-one"><span class="avatar peach">N</span><b>+12 €</b></div>
           <div class="sticker debt debt-two"><span class="avatar pink">M</span><b>−12 €</b></div>
           <div class="debt-flash">✓</div>
-          <div class="sticker notice notice-one"><span class="bill-icon">DZ</span><div>${text('motionHome','b')}${text('motionRent','span')}</div></div>
-          <div class="sticker notice notice-two"><span class="bill-icon">DZ</span><div><b>DivZplit</b>${text('motionNotice','span')}</div></div>
+          <div class="sticker notice notice-one"><img class="bill-icon" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="44" loading="lazy"><div>${text('motionHome','b')}${text('motionRent','span')}</div></div>
+          <div class="sticker notice notice-two"><img class="bill-icon" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="44" loading="lazy"><div><b>DivZplit</b>${text('motionNotice','span')}</div></div>
         </div>
         <div class="copy-rail">
           <section class="caption"><div class="copy">
