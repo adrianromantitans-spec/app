@@ -1,6 +1,7 @@
 import {landingCopy} from './landing-copy.js?v=native-scroll-1';
 import {detectLanguage,languageSelection,rememberLanguage} from './language.js?v=languages-pt-fr-1';
-import {setupExpenseDemo} from './landing-demo.js?v=interactive-demo-1';
+import {setupCinema, transitionPage} from './landing-cinematic.js?v=cinema-1';
+import {setupExpenseDemo} from './landing-demo.js?v=cinema-1';
 let currentLanguage=detectLanguage([new URL(location.href).searchParams.get('lang'),languageSelection(),'en']);
 const languageSelect=document.querySelector('#landing-language');
 const header=document.querySelector('#site-header');
@@ -28,13 +29,13 @@ export function applyLanguage(language){
 }
 applyLanguage(currentLanguage);
 setupExpenseDemo(language=>landingCopy[language]);
-languageSelect.addEventListener('change',()=>{const language=languageSelect.value;rememberLanguage(language);applyLanguage(language);const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url.pathname+url.search+url.hash);});
+languageSelect.addEventListener('change',()=>{const language=languageSelect.value;rememberLanguage(language);transitionPage(()=>applyLanguage(language));const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url.pathname+url.search+url.hash);});
 function closeMenu(){menu.removeAttribute('data-open');toggle.setAttribute('aria-expanded','false');}
 toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));if(open)menu.dataset.open='true';else menu.removeAttribute('data-open');});
 menu.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
 document.addEventListener('click',event=>{if(!header.contains(event.target))closeMenu();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
-const onScroll=()=>header.classList.toggle('is-scrolled',scrollY>12);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const onScroll=()=>header.classList.toggle('is-scrolled',scrollY>40);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 const storeDialog=document.querySelector('#store-info');
 for(const button of document.querySelectorAll('.launch-store'))button.addEventListener('click',()=>{
  const title=button.dataset.store==='apple'?'motionAppStoreSoon':'motionPlaySoon';
@@ -43,3 +44,5 @@ for(const button of document.querySelectorAll('.launch-store'))button.addEventLi
  heading.textContent=landingCopy[currentLanguage][title];
  storeDialog.showModal();
 });
+
+setupCinema();
