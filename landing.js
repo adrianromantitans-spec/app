@@ -1,4 +1,4 @@
-import {landingCopy} from './landing-copy.js?v=interactive-demo-1';
+import {landingCopy} from './landing-copy.js?v=native-scroll-1';
 import {detectLanguage,languageSelection,rememberLanguage} from './language.js?v=languages-pt-fr-1';
 import {setupExpenseDemo} from './landing-demo.js?v=interactive-demo-1';
 let currentLanguage=detectLanguage([new URL(location.href).searchParams.get('lang'),languageSelection(),'en']);

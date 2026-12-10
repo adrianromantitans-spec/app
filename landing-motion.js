@@ -1,195 +1,174 @@
-const experience = document.querySelector('.experience');
-const stage = experience.querySelector('.stage');
-const phone = stage.querySelector('.scene-device');
-const backdrop = stage.querySelector('.backdrop');
-const orbit = stage.querySelector('.orbit');
-const photos = [...stage.querySelectorAll('.screen')];
-const chapters = [...experience.querySelectorAll('.chapter')];
-
+const experience = document.querySelector('#immersive');
 const header = document.querySelector('#site-header');
-const setHeaderHeight = () => experience.style.setProperty('--nav-height', `${header.offsetHeight}px`);
-setHeaderHeight();
-if ('ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    setHeaderHeight();
-    window.ScrollTrigger?.refresh();
-  }).observe(header);
+const chapters = [...experience.querySelectorAll('.chapter')];
+const captions = [...experience.querySelectorAll('.caption')];
+const links = [...experience.querySelectorAll('.step-links a')];
+const hint = experience.querySelector('.scroll-hint');
+const screens = Object.fromEntries([...experience.querySelectorAll('[data-screen]')].map(element => [element.dataset.screen, element]));
+const sheets = Object.fromEntries([...experience.querySelectorAll('[data-sheet]')].map(element => [element.dataset.sheet, element]));
+const dock = experience.querySelector('.phone-dock');
+const dockHighlight = dock.firstElementChild;
+const dimmer = experience.querySelector('.phone-dimmer');
+const newGroup = screens.plans.querySelector('.phone-new-group');
+const addTab = dock.querySelector('[data-tab-icon="add"]');
+const createLabel = sheets.create.querySelector('.phone-name-text span');
+const createName = sheets.create.querySelector('.phone-name-text strong');
+const createSubmit = sheets.create.querySelector('.phone-create-submit');
+const addClose = sheets.add.querySelector('.phone-sheet-head .phone-icon-button');
+const tasksShortcut = screens.group.querySelector('[data-shortcut="task"] .phone-icon-button');
+const chart = screens.activity.querySelector('.phone-chart-ring');
+
+const scenes = chapters.map(({dataset}) => ({
+  screen: dataset.screenName,
+  tab: dataset.tab,
+  sheet: dataset.sheetName,
+}));
+const dockOffsets = {home: 0, plans: 100, activity: 300};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = value => Math.max(0, Math.min(1, value));
+const ease = 'cubic-bezier(.24,.72,.24,1)';
+const press = {transform: ['scale(1)', 'scale(.91)', 'scale(1)']};
+
+let starts = [];
+let top = 0;
+let frame = 0;
+let active = 0;
+let rendered = '';
+let tracks = [];
+
+function setActive(index) {
+  if (active === index) return;
+  links[active].removeAttribute('aria-current');
+  links[index].setAttribute('aria-current', 'step');
+  dock.dataset.tab = scenes[index].tab;
+  hint.setAttribute('href', links[index + 1]?.getAttribute('href') ?? '#como-funciona');
+  active = index;
 }
 
-function loadPhoto(photo) {
-  if (photo.hasAttribute('src')) return;
-  photo.src = `./assets/landing/app-${photo.dataset.sceneShot}.webp`;
+function track(element, keyframes, start = 0, end = 1, easing = ease) {
+  const animation = element.animate(keyframes, {duration: 1000, fill: 'both', easing});
+  animation.pause();
+  tracks.push({animation, start, end});
 }
 
-if (window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-  const scope = gsap.matchMedia();
-  scope.add('(prefers-reduced-motion: no-preference)', () => {
-    const scroller = window.Lenis ? new Lenis({
-      duration: 1.05,
-      syncTouch: false,
-      prevent: element => !experience.contains(element),
-    }) : null;
-    scroller?.on('scroll', ScrollTrigger.update);
-    const tick = time => scroller?.raf(time * 1000);
-    if (scroller) gsap.ticker.add(tick);
-    const cleanup = setupScenes();
-    return () => {
-      cleanup();
-      if (scroller) gsap.ticker.remove(tick);
-      scroller?.destroy();
-    };
-  });
+function showPair(elements, from, to) {
+  for (const [id, element] of Object.entries(elements)) {
+    element.toggleAttribute('data-visible', id === from || id === to);
+  }
 }
 
-function setupScenes() {
-  const tones = [
-    ['#dec5fc', '#e5d7ff'], ['#f5d6ef', '#f0d7e8'], ['#dcd7ff', '#d2dcff'], ['#f6d5e8', '#f3d9ef'],
-    ['#d8dcff', '#dad6fa'], ['#cdebe6', '#d8eee4'], ['#e7d4fc', '#eddaf5'], ['#e5d0fa', '#f0ddfb'],
-  ];
-  const imageIndex = [0, 1, 2, 3, 4, 5, 0, 6];
-  const pitch = [7, 5, 1, -3, 3, 1, -6, 8];
-  const yaw = [-13, 14, -8, 10, -5, 5, -12, 12];
-  const roll = [-4, 4, -3, 3, -2, 0, -3, 4];
-  const copies = [...stage.querySelectorAll('.copy')];
-  const expenses = [...stage.querySelectorAll('.expenses')];
-  const members = [...stage.querySelectorAll('.members')];
-  const coins = [...stage.querySelectorAll('.coin')];
-  const notices = [...stage.querySelectorAll('.notice')];
-  const debts = [...stage.querySelectorAll('.debt')];
-  const flash = stage.querySelector('.debt-flash');
-  const lights = stage.querySelectorAll('.light');
-  const stars = [...stage.querySelectorAll('.star')];
-  const state = {scroll: 0};
-  const tracked = [phone, backdrop, orbit, ...lights, ...photos.filter(photo => !photo.classList.contains('is-initial')), ...copies, ...expenses, ...members, ...coins, ...notices, ...debts, flash, ...stars];
-  let viewportWidth, scrollHeight, starts, lastFrame, previousScene;
+function showScene(fromIndex, toIndex = fromIndex) {
+  const key = `${fromIndex}:${toIndex}`;
+  if (rendered === key) return;
+  rendered = key;
+  tracks.forEach(({animation}) => animation.cancel());
+  tracks = [];
 
-  function setMetrics() {
-    viewportWidth = stage.clientWidth;
-    const top = experience.getBoundingClientRect().top;
-    starts = chapters.map(chapter => chapter.getBoundingClientRect().top - top);
-    scrollHeight = Math.max(1, experience.offsetHeight - stage.offsetHeight);
-    lastFrame = undefined;
+  const from = scenes[fromIndex];
+  const to = scenes[toIndex];
+  showPair(screens, from.screen, to.screen);
+  showPair(sheets, from.sheet, to.sheet);
+  showPair(captions, String(fromIndex), String(toIndex));
+  dimmer.toggleAttribute('data-visible', Boolean(from.sheet || to.sheet));
+  if (fromIndex === toIndex) return;
+
+  const creating = from.sheet === 'create';
+  if (from.sheet) {
+    const start = creating ? .32 : .10;
+    const end = creating ? .78 : .57;
+    track(sheets[from.sheet], {transform: ['translateY(0)', 'translateY(102%)']}, start, end);
+    track(dimmer, {opacity: [1, 0]}, start, end);
   }
-  function show(element, alpha, x = 0, y = 0, angle = 0, scale = 1) {
-    element.style.opacity = alpha;
-    if (alpha > 0) element.style.transform = `translate3d(${x}px,${y}px,0) rotate(${angle}deg) scale(${scale})`;
+  if (creating) {
+    track(createLabel, {opacity: [1, 0]}, 0, .10);
+    track(createName, {opacity: [1, 1], clipPath: ['inset(0 100% 0 0)', 'inset(0)']}, .04, .27, 'steps(15, end)');
+    track(createSubmit, {color: ['#9077b3', '#673ba7']}, .18, .27);
+    track(createSubmit, press, .23, .42);
   }
-  function reveal(local, start, end) {
-    return fade(start, start + .16, local) * (1 - fade(end, end + .16, local));
+  if (from.sheet === 'add') {
+    track(addClose, press, 0, .25);
+    track(tasksShortcut, press, .39, .66);
   }
-  function fade(start, end, value) {
-    const p = Math.max(0, Math.min(1, (value - start) / (end - start)));
-    return p * p * (3 - 2 * p);
+  if (to.sheet) {
+    track(sheets[to.sheet], {transform: ['translateY(102%)', 'translateY(0)']}, .09, 1);
+    track(dimmer, {opacity: [0, 1]}, .09, .90);
+    track(to.sheet === 'create' ? newGroup : addTab, press, 0, .32);
   }
 
-  function render() {
-    if (!starts) setMetrics();
-    const distance = state.scroll * scrollHeight;
-    if (lastFrame === distance) return;
-    lastFrame = distance;
-    let scene = starts.findLastIndex(start => start <= distance + .5);
-    scene = Math.max(0, scene);
-    const nextStart = starts[scene + 1] ?? scrollHeight;
-    const local = Math.max(0, Math.min(1, (distance - starts[scene]) / Math.max(1, nextStart - starts[scene])));
-    const previous = Math.max(0, scene - 1);
-    const transition = fade(0, .24, local);
-    const movement = Math.min(142, viewportWidth * .19);
-    const narrow = viewportWidth <= 700;
-
-    if (scene !== previousScene) {
-      loadPhoto(photos[imageIndex[scene]]);
-      loadPhoto(photos[imageIndex[Math.min(7, scene + 1)]]);
-      previousScene = scene;
+  if (from.screen !== to.screen) {
+    const incoming = screens[to.screen];
+    const outgoing = screens[from.screen];
+    const pushing = from.tab === to.tab;
+    if (pushing) {
+      // The detail page covers the old page, like a native navigation stack.
+      const start = creating ? .55 : .51;
+      track(outgoing, {transform: ['translateX(0)', 'translateX(-22%)']}, start);
+      track(incoming, {transform: ['translateX(100%)', 'translateX(0)']}, start);
+    } else {
+      track(outgoing, {opacity: [1, 0], transform: ['translateX(0)', 'translateX(-8%)']}, .07, .70);
+      track(incoming, {opacity: [0, 1], transform: ['translateX(11%)', 'translateX(0)']}, .14, .88);
+      const offsets = [from.tab, to.tab].map(tab => `translateX(${dockOffsets[tab]}%)`);
+      track(dockHighlight, {transform: offsets}, 0, .74);
     }
-
-    for (const [index, color] of ['--tone', '--tone-secondary'].entries()) {
-      backdrop.style.setProperty(color, gsap.utils.interpolate(tones[previous][index], tones[scene][index], transition));
+    if (to.screen === 'activity') {
+      track(chart, {transform: ['rotate(-35deg) scale(.8)', 'rotate(0) scale(1)'], opacity: [.15, 1]}, .38);
     }
-    lights[0].style.transform = `translate(-50%,-50%) translateX(${Math.sin(state.scroll * 9) * movement * .35}px)`;
-    lights[1].style.transform = `translate(-50%,-50%) translateY(${Math.cos(state.scroll * 9) * 55}px)`;
-    orbit.style.transform = `translate(-50%,-50%) rotate(${state.scroll * 175}deg) scale(${1 + .21 * Math.sin(state.scroll * 11) - (scene === 7 ? .3 * fade(.12, 1, local) : 0)})`;
-    orbit.style.opacity = scene === 7 ? 1 - .7 * local : .75;
-    stars.forEach((star, index) => {
-      star.style.transform = `translate3d(${Math.sin(state.scroll * 8 + index) * movement * .4}px,${Math.cos(state.scroll * 8 + index) * 90}px,0)`;
-    });
-
-    const scale = scene === 7 ? 1 - .42 * fade(.08, 1, local) : 1 + .046 * Math.sin(local * Math.PI);
-    const tip = (start, end) => start + (end - start) * transition;
-    phone.style.transform = `rotateX(${tip(pitch[previous],pitch[scene])}deg) rotateY(${tip(yaw[previous],yaw[scene])}deg) rotateZ(${tip(roll[previous],roll[scene])}deg) scale(${scale})`;
-    phone.style.opacity = scene === 7 ? 1 - .38 * fade(.11,1,local) : 1;
-
-    const currentPhoto = photos[imageIndex[scene]];
-    const previousPhoto = photos[imageIndex[previous]];
-    const ready = currentPhoto.complete && currentPhoto.naturalWidth > 0;
-    photos.forEach(photo => {
-      photo.style.opacity = photo === currentPhoto ? (photo === previousPhoto || !ready ? 1 : transition)
-        : photo === previousPhoto ? (!ready ? 1 : 1 - transition) : 0;
-    });
-
-    copies.forEach((copy, index) => {
-      const shown = index === scene ? (scene === 0 ? 1 : fade(.09,.26,local))
-        : index === previous ? 1 - fade(0,.1,local) : 0;
-      copy.inert = index !== scene;
-      show(copy, shown, 0, index === scene ? (1 - shown) * 16 : -(1 - shown) * 14);
-    });
-
-    expenses.forEach((card, index) => {
-      const localTime = scene === 1 ? local : -1;
-      const arrive = fade(.12 + index * .065, .44 + index * .08, localTime);
-      const alpha = reveal(localTime, .11 + index * .064, .86);
-      show(card, alpha, (index === 1 ? 1 : -1) * (1 - arrive) * (narrow ? 14 : 50),
-        -(1 - arrive) * 125 + 8 * Math.sin(localTime * 6 + index),
-        [-15, 13, -9][index] + (1 - arrive) * (index - 1) * 34, .84 + .16 * arrive);
-    });
-
-    members.forEach((card, index) => {
-      const time = scene === 2 ? local : scene === 3 ? 1 : -1;
-      const arrive = fade(.12 + index * .12, .31 + index * .12, time);
-      const alpha = scene === 3 ? .85 * (1 - fade(.83,1,local)) : reveal(time, .12 + index * .12, .97);
-      show(card, alpha, (1 - arrive) * (index === 1 ? 44 : -44), (1 - arrive) * 26, index === 1 ? -9 : 8, .6 + .4 * arrive);
-    });
-
-    coins.forEach((coin, index) => {
-      const time = scene === 3 ? local : -1;
-      const fly = fade(.51 + index * .045, .78 + index * .04, time);
-      const direction = index === 1 ? -1 : 1;
-      show(coin, reveal(time, .49 + index * .05, .86),
-        direction * fly * (movement + (narrow ? 1 : 35)), fly * (index === 0 ? -115 : index === 1 ? -17 : 110) - Math.sin(Math.PI * fly) * 38,
-        direction * fly * 32, Math.max(.54, 1 - fly * .4));
-    });
-
-    const debtTime = scene === 5 ? local : -1;
-    const settle = fade(.36, .65, debtTime);
-    debts.forEach((debt,index) => {
-      const direction = index ? 1 : -1;
-      show(debt, reveal(debtTime,.11,.52),
-        direction * (movement + 38) * (1 - settle) - 25, direction * 38 * (1 - settle), direction * 14 * (1 - settle), .85 + settle * .15);
-    });
-    show(flash, reveal(debtTime,.52,.73), -19, -20, 0, .5 + settle * .82);
-
-    notices.forEach((notice,index) => {
-      const time = scene === 6 ? local : -1;
-      const appear = fade(.15 + index * .17,.42 + index * .17,time);
-      show(notice,reveal(time,.15 + index * .17,.9), (1 - appear) * (index ? -76 : 72), (1 - appear) * 35, index ? -6 : 8,.84 + .16 * appear);
-    });
   }
 
+  track(captions[fromIndex], {opacity: [1, 0], transform: ['translateY(0)', 'translateY(-10px)']}, 0, .45);
+  track(captions[toIndex], {opacity: [0, 1], transform: ['translateY(12px)', 'translateY(0)']}, .48, .98);
+}
+
+function render() {
+  frame = 0;
+  const distance = window.scrollY - top;
+  const index = Math.max(0, starts.findLastIndex(start => start <= distance + 2));
+  const next = starts[index + 1];
+  if (next === undefined || reducedMotion.matches) {
+    showScene(index);
+    setActive(index);
+    return;
+  }
+
+  const gap = next - starts[index];
+  const duration = gap * .57;
+  const progress = clamp((distance - next + duration) / duration);
+  if (progress === 0) {
+    showScene(index);
+    setActive(index);
+    return;
+  }
+
+  showScene(index, index + 1);
+  setActive(progress < .54 ? index : index + 1);
+  for (const {animation, start, end} of tracks) {
+    animation.currentTime = 1000 * clamp((progress - start) / (end - start));
+  }
+}
+
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(render);
+}
+
+function measure() {
+  const navHeight = header.offsetHeight;
+  experience.style.setProperty('--nav-height', `${navHeight}px`);
+  const experienceTop = experience.getBoundingClientRect().top;
+  top = experienceTop + window.scrollY - navHeight;
+  starts = chapters.map(chapter => chapter.getBoundingClientRect().top - experienceTop);
+  schedule();
+}
+
+if ('animate' in Element.prototype) {
   experience.classList.add('is-animated');
-  setMetrics();
-  gsap.to(state, {
-    scroll: 1, ease: 'none', onUpdate: render,
-    scrollTrigger: {trigger: experience, start: () => 'top top+=' + header.offsetHeight, end: 'bottom bottom', scrub: .29, onRefresh: setMetrics},
-  });
-  const refreshPhoto = () => { lastFrame = undefined; render(); };
-  photos.forEach(photo => photo.addEventListener('load', refreshPhoto));
-  render();
-  return () => {
-    experience.classList.remove('is-animated');
-    photos.forEach(photo => photo.removeEventListener('load', refreshPhoto));
-    for (const element of [...tracked, photos[0]]) {
-      for (const prop of ['transform', 'opacity', '--tone', '--tone-secondary', '--turn']) element.style.removeProperty(prop);
-    }
-    copies.forEach(copy => { copy.inert = false; });
-  };
+  measure();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    observer.observe(experience);
+  }
+  window.addEventListener('resize', measure, {passive: true});
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('pageshow', measure);
+  reducedMotion.addEventListener?.('change', schedule);
 }

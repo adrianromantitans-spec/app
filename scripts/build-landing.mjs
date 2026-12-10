@@ -1,17 +1,31 @@
 import {writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {landingCopy} from '../landing-copy.js';
+import {phonePreview} from './landing-phone.mjs';
 const c=landingCopy.en;
 const esc=value=>String(value).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const text=(key,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-copy="${key}">${esc(c[key])}</${tag}>`;
+const text=(key,tag='span',cls='',id='')=>`<${tag}${id?` id="${id}"`:''}${cls?` class="${cls}"`:''} data-copy="${key}">${esc(c[key])}</${tag}>`;
 const paths={arrow:'M5 12h14m-5-5 5 5-5 5',menu:'M4 6h16M4 12h16M4 18h16'};
 const icon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 const brand=`<img class="brand-logo" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="40" height="40"><span class="wordmark">Div<span>Z</span>plit<span>.</span></span>`;
 const cta=()=>`<a class="button button-small button-primary" data-app-link="signup" href="./app/#registro">${text('start')}${icon('arrow')}</a>`;
 const scenarios=['travel','house','friends'].map(kind=>`<article>${text(kind+'Title','h3')}${text(kind+'Body','p')}</article>`).join('');
 const questions=[1,2,3,4,5].map(i=>`<details class="faq-item"><summary>${text('faq'+i)}<span class="faq-plus" aria-hidden="true">+</span></summary>${text('faq'+i+'Body','p')}</details>`).join('');
-const artwork=['split-expenses','split-your-way','create-a-group','add-expenses','track-spending','settle-up','group-settings'];
-const sceneImages=artwork.map((id,index)=>`<img class="screen${index===0?' is-initial':''}" data-scene-shot="${id}" ${index===0?'src="./assets/landing/app-split-expenses.webp" fetchpriority="high"':'decoding="async"'} alt="" width="660" height="1435">`).join('\n              ');
+const scenes = [
+  {id:'inicio', screen:'friends', tab:'home', title:'motionTitle', note:'motionIntro'},
+  {id:'motion-expenses', screen:'plans', tab:'plans', title:'motionPlans', note:'motionPlansNote'},
+  {id:'grupo', screen:'plans', tab:'plans', sheet:'create', title:'motionGroup', note:'motionGroupNote'},
+  {id:'saldar', screen:'group', tab:'plans', title:'motionSettle', note:'motionSettleNote'},
+  {id:'anadir', screen:'group', tab:'plans', sheet:'add', title:'motionExpense', note:'motionExpenseNote'},
+  {id:'tasks', screen:'tasks', tab:'plans', alias:'recordatorios', title:'motionTasks', note:'motionTasksNote'},
+  {id:'dividir', screen:'activity', tab:'activity', alias:'cierre', title:'motionActivity', note:'motionActivityNote'},
+];
+const sceneCaptions = scenes.map(({title, note}, index) =>
+  `<section class="caption"${index ? '' : ' data-visible'}><div class="copy">${text(title,index ? 'h2' : 'h1','',`story-heading-${index}`)}${text(note,'p')}</div></section>`).join('\n              ');
+const sceneLinks = scenes.map(({id}, index) =>
+  `<li><a href="#${id}" aria-labelledby="story-heading-${index}"${index ? '' : ' aria-current="step"'}></a></li>`).join('');
+const sceneChapters = scenes.map(({id,alias,screen,tab,sheet}) =>
+  `<div class="chapter" id="${id}" data-screen-name="${screen}" data-tab="${tab}"${sheet ? ` data-sheet-name="${sheet}"` : ''}>${alias ? `<span class="chapter-alias" id="${alias}"></span>` : ''}</div>`).join('\n        ');
 const shareImage='https://divzplit.com/assets/landing/divzplit-share.webp';
 const ld=JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'DivZplit',url:'https://divzplit.com/app/',applicationCategory:'FinanceApplication',operatingSystem:'Web',inLanguage:['es','en','ro','pt','fr'],offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'},image:shareImage});
 const hash=createHash('sha256').update(ld).digest('base64');
@@ -34,14 +48,11 @@ const html=`<!doctype html>
  <link rel="icon" href="./assets/app-icon-192.png?v=brand-2026" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=brand-2026">
  <link rel="preload" href="./assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="stylesheet" href="./landing.css?v=visual-54">
- <link rel="stylesheet" href="./landing-motion.css?v=app-artwork-1">
+ <link rel="stylesheet" href="./landing-motion.css?v=native-scroll-1">
  <link rel="stylesheet" href="./landing-demo.css?v=interactive-demo-1">
  <script type="application/ld+json">${ld}</script>
- <script defer src="./vendor/landing-motion/gsap.min.js"></script>
- <script defer src="./vendor/landing-motion/ScrollTrigger.min.js"></script>
- <script defer src="./vendor/landing-motion/lenis.min.js"></script>
- <script type="module" src="./landing.js?v=interactive-demo-1"></script>
- <script type="module" src="./landing-motion.js?v=app-artwork-1"></script>
+ <script type="module" src="./landing.js?v=native-scroll-1"></script>
+ <script type="module" src="./landing-motion.js?v=native-scroll-1"></script>
 </head>
 <body>
  <a class="skip-link" href="#main" data-copy="skip">${c.skip}</a>
@@ -56,57 +67,21 @@ const html=`<!doctype html>
  <main id="main">
     <div class="experience" id="immersive">
       <div class="stage">
-        <div class="backdrop" aria-hidden="true">
-          <i class="light light-left"></i><i class="light light-right"></i><i class="grid"></i>
-          <div class="orbit"><i></i><i></i><i></i></div>
-          <span class="star star-one"></span><span class="star star-two"></span><span class="star star-three"></span>
-        </div>
-        <div class="phone-anchor" aria-hidden="true">
-          <div class="scene-device">
-            <div class="scene-artwork">
-              ${sceneImages}
+        <div class="stage-inner">
+          <div class="story">
+            <div class="copy-rail">
+              ${sceneCaptions}
+            </div>
+            <div class="story-actions">
+              <a class="scroll-hint" href="#motion-expenses">${text('motionScroll')} <span aria-hidden="true">↓</span></a>
+              <ol class="step-links">${sceneLinks}</ol>
             </div>
           </div>
-        </div>
-        <div class="foreground" aria-hidden="true">
-          <div class="sticker expenses dinner"><span class="bill-icon">€</span><div>${text('motionDinner','b')}<span>48,00 €</span></div></div>
-          <div class="sticker expenses home"><span class="bill-icon">⌂</span><div>${text('motionHome','b')}<span>120,00 €</span></div></div>
-          <div class="sticker expenses trip"><span class="bill-icon">✈</span><div>${text('motionTrip','b')}<span>84,00 €</span></div></div>
-          <div class="sticker members member-one"><span class="avatar peach">N</span><b>Nora</b></div>
-          <div class="sticker members member-two"><span class="avatar mint">D</span><b>Dani</b></div>
-          <div class="sticker members member-three"><span class="avatar pink">M</span><b>Maya</b></div>
-          <div class="coin coin-one">12 €</div><div class="coin coin-two">12 €</div><div class="coin coin-three">12 €</div>
-          <div class="sticker debt debt-one"><span class="avatar peach">N</span><b>+12 €</b></div>
-          <div class="sticker debt debt-two"><span class="avatar pink">M</span><b>−12 €</b></div>
-          <div class="debt-flash">✓</div>
-          <div class="sticker notice notice-one"><img class="bill-icon" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="44" loading="lazy"><div>${text('motionHome','b')}${text('motionRent','span')}</div></div>
-          <div class="sticker notice notice-two"><img class="bill-icon" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="44" loading="lazy"><div><b>DivZplit</b>${text('motionNotice','span')}</div></div>
-        </div>
-        <div class="copy-rail">
-          <section class="caption"><div class="copy">
-            ${text('motionTitle','h1')}
-            <a class="scroll-hint" href="#motion-expenses">${text('motionScroll')} <span aria-hidden="true">⌄</span></a>
-          </div></section>
-          <section class="caption"><div class="copy">${text('motionProblem','h2')}</div></section>
-          <section class="caption"><div class="copy">${text('motionGroup','h2')}${text('motionGroupNote','p')}</div></section>
-          <section class="caption"><div class="copy">${text('motionExpense','h2')}${text('motionExpenseNote','p')}</div></section>
-          <section class="caption"><div class="copy">${text('motionSplit','h2')}${text('motionSplitNote','p')}</div></section>
-          <section class="caption"><div class="copy">${text('motionSettle','h2')}</div></section>
-          <section class="caption"><div class="copy">${text('motionReminder','h2')}</div></section>
-          <section class="caption"><div class="copy">
-            ${text('motionEnd','h2')}
-          </div></section>
+          ${phonePreview}
         </div>
       </div>
       <div class="chapters" aria-hidden="true">
-        <div class="chapter" id="inicio"></div>
-        <div class="chapter" id="motion-expenses"></div>
-        <div class="chapter" id="grupo"></div>
-        <div class="chapter" id="anadir"></div>
-        <div class="chapter" id="dividir"></div>
-        <div class="chapter" id="saldar"></div>
-        <div class="chapter" id="recordatorios"></div>
-        <div class="chapter" id="cierre"></div>
+        ${sceneChapters}
       </div>
     </div>
   <section class="section landing-overview" id="caracteristicas" aria-labelledby="overview-title">
@@ -170,5 +145,5 @@ const html=`<!doctype html>
 </body>
 </html>
 `;
-await writeFile(new URL('../index.html',import.meta.url),html);
+await writeFile(new URL('../index.html',import.meta.url),html.replace(/[ \t]+$/gm,''));
 console.log('Built static, English-first landing with multilingual client copy. No deployment performed.');
