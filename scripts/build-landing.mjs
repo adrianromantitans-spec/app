@@ -1,4 +1,4 @@
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {landingCopy} from '../landing-copy.js';
 import {phonePreview} from './landing-phone.mjs';
@@ -9,8 +9,11 @@ const paths={arrow:'M5 12h14m-5-5 5 5-5 5',menu:'M4 6h16M4 12h16M4 18h16'};
 const icon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 const brand=`<img class="brand-logo" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="40" height="40"><span class="wordmark">Div<span>Z</span>plit<span>.</span></span>`;
 const cta=()=>`<a class="button button-small button-primary" data-app-link="signup" href="./app/#registro">${text('start')}${icon('arrow')}</a>`;
-const scenarios=['travel','house','friends'].map(kind=>`<article>${text(kind+'Title','h3')}${text(kind+'Body','p')}</article>`).join('');
-const questions=[1,2,3,4,5].map(i=>`<details class="faq-item"><summary>${text('faq'+i)}<span class="faq-plus" aria-hidden="true">+</span></summary>${text('faq'+i+'Body','p')}</details>`).join('');
+const scenarios=['travel','house','friends'].map(kind=>{
+ const image=`<img loading="lazy" decoding="async" width="576" height="312" alt="" src="./assets/landing/plan-${kind==='house'?'home':kind}.webp">`;
+ return `<article><div class="plan-photo"><template>${image}</template><noscript>${image}</noscript></div>${text(kind+'Title','h3')}${text(kind+'Body','p')}</article>`;
+}).join('');
+const questions=[1,2,3,4,5].map(i=>`<details class="faq-item"><summary>${text('faq'+i)}<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><div>${text('faq'+i+'Body','p')}</div></div></details>`).join('');
 const scenes = [
   {id:'inicio', screen:'friends', tab:'home', title:'motionTitle', note:'motionIntro'},
   {id:'motion-expenses', screen:'plans', tab:'plans', title:'motionPlans', note:'motionPlansNote'},
@@ -37,7 +40,6 @@ const html=`<!doctype html>
  <meta name="theme-color" content="#fcfaff">
  <meta name="referrer" content="no-referrer">
  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-${hash}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
- <script src="./landing-route.js?v=google-broker-1-landing-51"></script>
  <title>${esc(c.title)}</title>
  <meta name="description" content="${esc(c.description)}">
  <link rel="canonical" href="https://divzplit.com/">
@@ -46,13 +48,12 @@ const html=`<!doctype html>
  <meta property="og:image" content="${shareImage}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="686"><meta property="og:image:alt" content="DivZplit: shared expenses and group plans">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" href="./assets/app-icon-192.png?v=brand-2026" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=brand-2026">
- <link rel="preload" href="./assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
- <link rel="stylesheet" href="./landing.css?v=visual-54">
- <link rel="stylesheet" href="./landing-motion.css?v=native-scroll-1">
- <link rel="stylesheet" href="./landing-demo.css?v=interactive-demo-1">
+ <link rel="preload" href="./assets/landing/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="./landing-page.css?v=cinema-1">
+ <script src="./landing-route.js?v=google-broker-1-landing-51"></script>
  <script type="application/ld+json">${ld}</script>
- <script type="module" src="./landing.js?v=native-scroll-1"></script>
- <script type="module" src="./landing-motion.js?v=native-scroll-1"></script>
+ <script type="module" src="./landing.js?v=cinema-1"></script>
+ <script type="module" src="./landing-motion.js?v=cinema-1"></script>
 </head>
 <body>
  <a class="skip-link" href="#main" data-copy="skip">${c.skip}</a>
@@ -64,7 +65,7 @@ const html=`<!doctype html>
   </nav>
   <div class="nav-actions"><label class="language-control"><span class="sr-only" data-copy="language">${c.language}</span><select id="landing-language" aria-label="${c.language}" data-label="language"><option value="es" lang="es">ES</option><option value="en" lang="en" selected>EN</option><option value="ro" lang="ro">RO</option><option value="pt" lang="pt-BR">PT-BR</option><option value="fr" lang="fr">FR</option></select></label><a class="nav-login" data-app-link="login" href="./app/#acceso" data-copy="login">${c.login}</a>${cta()}<button class="menu-toggle" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="${c.menu}" data-label="menu">${icon('menu')}</button></div>
  </div></header>
- <main id="main">
+ <main id="main" tabindex="-1">
     <div class="experience" id="immersive">
       <div class="stage">
         <div class="stage-inner">
@@ -87,7 +88,7 @@ const html=`<!doctype html>
   <section class="section landing-overview" id="caracteristicas" aria-labelledby="overview-title">
    <div class="container landing-showcase">
     <div><h2 id="overview-title" data-copy="demoOverview">${esc(c.demoOverview)}</h2>${text('demoOverviewText','p','section-description')}</div>
-    <div class="sample-expenses">
+    <div class="sample-expenses"><img class="sample-cover" loading="lazy" src="./assets/landing/demo-home.webp" alt="" width="50" height="50">
      <header>${text('demoExample','span')}${text('motionHome','strong')}</header>
      <ul>
       <li>${text('motionDinner')}<b data-demo-cents="4800">€48.00</b></li>
@@ -137,6 +138,7 @@ const html=`<!doctype html>
   <section class="section faq-section" id="preguntas"><div class="container faq-layout"><header class="faq-heading reveal">${text('faqEyebrow','p','eyebrow')}${text('faqTitle','h2')}</header><div class="faq-list reveal">${questions}</div></div></section>
   <section class="section final-section landing-release"><div class="container">
    <h2 data-copy="demoSoon">${esc(c.demoSoon)}</h2>
+   <div class="release-phone" aria-hidden="true"><img src="./assets/app-icon-192.png?v=brand-2026" width="34" height="34" alt="" loading="lazy"></div>
    <div class="launch-stores"><button type="button" class="launch-store" data-store="google"><span class="launch-play" aria-hidden="true"></span>Soon on Google Play</button><button type="button" class="launch-store" data-store="apple"><span class="launch-app-store" aria-hidden="true">A</span>Soon on the App Store</button></div>
   </div></section>
  </main>
@@ -145,5 +147,10 @@ const html=`<!doctype html>
 </body>
 </html>
 `;
+// A single render-blocking request keeps the first paint independent of the number of style modules.
+const styles = await Promise.all(['landing','landing-motion','landing-demo','landing-cinematic'].map(
+ name => readFile(new URL('../'+name+'.css',import.meta.url),'utf8')
+));
+await writeFile(new URL('../landing-page.css',import.meta.url),styles.join('\n'));
 await writeFile(new URL('../index.html',import.meta.url),html.replace(/[ \t]+$/gm,''));
 console.log('Built static, English-first landing with multilingual client copy. No deployment performed.');

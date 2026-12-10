@@ -28,9 +28,32 @@ export function setupExpenseDemo(copyFor) {
  }
 
  const money = cents => currency.format(cents / 100);
- function updateShare() {
+ const rendered = new Map();
+ function showAmount(element, cents, animate) {
+  const previous = rendered.get(element);
+  if (previous) cancelAnimationFrame(previous.frame);
+  const state = {value:cents,frame:0};
+  rendered.set(element,state);
+  element.removeAttribute('data-display');
+  element.textContent = cents === null ? '—' : money(cents);
+  if (!animate || cents === null || previous?.value == null || previous.value === cents
+      || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const styles = getComputedStyle(document.documentElement);
+  const time = parseFloat(styles.getPropertyValue('--dur-s'));
+  const start = performance.now();
+  function paint(now) {
+   const t = Math.min(1,(now-start)/time);
+   state.value = previous.value + (cents-previous.value)*(1-(1-t)**3);
+   if (t===1) {element.removeAttribute('data-display');return;}
+   element.dataset.display = money(Math.round(state.value));
+   state.frame = requestAnimationFrame(paint);
+  }
+  element.animate({transform:['translateY(3px) scale(.96)','none']},{duration:time,easing:styles.getPropertyValue('--ease-spring').trim()});
+  paint(start);
+ }
+ function updateShare(animate=true) {
   const expense = getExpense();
-  share.textContent = expense ? money(expense.share) : '—';
+  showAmount(share,expense ? expense.share : null,animate);
  }
  function showNotice() {
   const copy = copyFor(language);
@@ -39,9 +62,9 @@ export function setupExpenseDemo(copyFor) {
   if (notice === 'demoInvalid') amountInput.setAttribute('aria-invalid', 'true');
   else amountInput.removeAttribute('aria-invalid');
  }
- function refreshCents() {
+ function refreshCents(animate=true) {
   const owed = entries.reduce((sum, entry) => sum + entry.cents - entry.share, 0);
-  balance.textContent = money(initialBalance + owed);
+  showAmount(balance,initialBalance + owed,animate);
   reset.hidden = !entries.length;
   history.hidden = !entries.length;
   const copy = copyFor(language);
@@ -64,8 +87,8 @@ export function setupExpenseDemo(copyFor) {
   number = new Intl.NumberFormat(locale, {useGrouping: false, minimumFractionDigits: 2});
   if (previous) amountInput.value = number.format(previous.cents / 100);
   for (const item of exampleAmounts) item.textContent = money(Number(item.dataset.demoCents));
-  refreshCents();
-  updateShare();
+  refreshCents(false);
+  updateShare(false);
   showNotice();
  }
 

@@ -14,7 +14,7 @@ with sync_playwright() as p:
   assert page.locator('.faq-item').count()==5
   assert page.locator('link[rel=canonical]').get_attribute('href')=='https://divzplit.com/'
   assert '/app/' in page.locator('.nav-actions [data-app-link=signup]').get_attribute('href')
-  assert page.locator('main img:not(#immersive img)').count()==0
+  assert page.locator('main img:not(#immersive img):not([loading=lazy])').count()==0
   page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible()
   page.locator('#como-funciona').scroll_into_view_if_needed()
   currency=lambda cents: page.evaluate("(cents)=>new Intl.NumberFormat({en:'en-GB',es:'es-ES',ro:'ro-RO',pt:'pt-BR',fr:'fr-FR'}[document.documentElement.lang],{style:'currency',currency:'EUR'}).format(cents/100)",cents).replace('\xa0',' ')
