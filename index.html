@@ -17,14 +17,11 @@
  <link rel="icon" href="./assets/app-icon-192.png?v=brand-2026" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=brand-2026">
  <link rel="preload" href="./assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="stylesheet" href="./landing.css?v=visual-54">
- <link rel="stylesheet" href="./landing-motion.css?v=app-artwork-1">
+ <link rel="stylesheet" href="./landing-motion.css?v=native-scroll-1">
  <link rel="stylesheet" href="./landing-demo.css?v=interactive-demo-1">
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DivZplit","url":"https://divzplit.com/app/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["es","en","ro","pt","fr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://divzplit.com/assets/landing/divzplit-share.webp"}</script>
- <script defer src="./vendor/landing-motion/gsap.min.js"></script>
- <script defer src="./vendor/landing-motion/ScrollTrigger.min.js"></script>
- <script defer src="./vendor/landing-motion/lenis.min.js"></script>
- <script type="module" src="./landing.js?v=interactive-demo-1"></script>
- <script type="module" src="./landing-motion.js?v=app-artwork-1"></script>
+ <script type="module" src="./landing.js?v=native-scroll-1"></script>
+ <script type="module" src="./landing-motion.js?v=native-scroll-1"></script>
 </head>
 <body>
  <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
@@ -39,63 +36,185 @@
  <main id="main">
     <div class="experience" id="immersive">
       <div class="stage">
-        <div class="backdrop" aria-hidden="true">
-          <i class="light light-left"></i><i class="light light-right"></i><i class="grid"></i>
-          <div class="orbit"><i></i><i></i><i></i></div>
-          <span class="star star-one"></span><span class="star star-two"></span><span class="star star-three"></span>
-        </div>
-        <div class="phone-anchor" aria-hidden="true">
-          <div class="scene-device">
-            <div class="scene-artwork">
-              <img class="screen is-initial" data-scene-shot="split-expenses" src="./assets/landing/app-split-expenses.webp" fetchpriority="high" alt="" width="660" height="1435">
-              <img class="screen" data-scene-shot="split-your-way" decoding="async" alt="" width="660" height="1435">
-              <img class="screen" data-scene-shot="create-a-group" decoding="async" alt="" width="660" height="1435">
-              <img class="screen" data-scene-shot="add-expenses" decoding="async" alt="" width="660" height="1435">
-              <img class="screen" data-scene-shot="track-spending" decoding="async" alt="" width="660" height="1435">
-              <img class="screen" data-scene-shot="settle-up" decoding="async" alt="" width="660" height="1435">
-              <img class="screen" data-scene-shot="group-settings" decoding="async" alt="" width="660" height="1435">
+        <div class="stage-inner">
+          <div class="story">
+            <div class="copy-rail">
+              <section class="caption" data-visible><div class="copy"><h1 id="story-heading-0" data-copy="motionTitle">Shared expenses</h1><p data-copy="motionIntro">Split bills with friends and keep the whole plan in one place.</p></div></section>
+              <section class="caption"><div class="copy"><h2 id="story-heading-1" data-copy="motionPlans">Keep plans together</h2><p data-copy="motionPlansNote">Keep trips, a shared home and weekends with friends in separate groups.</p></div></section>
+              <section class="caption"><div class="copy"><h2 id="story-heading-2" data-copy="motionGroup">Create a group</h2><p data-copy="motionGroupNote">Choose what you’re planning, set the currency and add your dates.</p></div></section>
+              <section class="caption"><div class="copy"><h2 id="story-heading-3" data-copy="motionSettle">See who owes what</h2><p data-copy="motionSettleNote">Check the group balance and see how much each person paid.</p></div></section>
+              <section class="caption"><div class="copy"><h2 id="story-heading-4" data-copy="motionExpense">Add an expense</h2><p data-copy="motionExpenseNote">Log a bill for the group or record an expense between two people.</p></div></section>
+              <section class="caption"><div class="copy"><h2 id="story-heading-5" data-copy="motionTasks">Share the to-do list</h2><p data-copy="motionTasksNote">Assign tasks so everyone knows what they’re taking care of.</p></div></section>
+              <section class="caption"><div class="copy"><h2 id="story-heading-6" data-copy="motionActivity">See where it went</h2><p data-copy="motionActivityNote">See what the group spent by category and how much was your share.</p></div></section>
+            </div>
+            <div class="story-actions">
+              <a class="scroll-hint" href="#motion-expenses"><span data-copy="motionScroll">Scroll to explore</span> <span aria-hidden="true">↓</span></a>
+              <ol class="step-links"><li><a href="#inicio" aria-labelledby="story-heading-0" aria-current="step"></a></li><li><a href="#motion-expenses" aria-labelledby="story-heading-1"></a></li><li><a href="#grupo" aria-labelledby="story-heading-2"></a></li><li><a href="#saldar" aria-labelledby="story-heading-3"></a></li><li><a href="#anadir" aria-labelledby="story-heading-4"></a></li><li><a href="#tasks" aria-labelledby="story-heading-5"></a></li><li><a href="#dividir" aria-labelledby="story-heading-6"></a></li></ol>
             </div>
           </div>
-        </div>
-        <div class="foreground" aria-hidden="true">
-          <div class="sticker expenses dinner"><span class="bill-icon">€</span><div><b data-copy="motionDinner">Dinner</b><span>48,00 €</span></div></div>
-          <div class="sticker expenses home"><span class="bill-icon">⌂</span><div><b data-copy="motionHome">Home</b><span>120,00 €</span></div></div>
-          <div class="sticker expenses trip"><span class="bill-icon">✈</span><div><b data-copy="motionTrip">Trip</b><span>84,00 €</span></div></div>
-          <div class="sticker members member-one"><span class="avatar peach">N</span><b>Nora</b></div>
-          <div class="sticker members member-two"><span class="avatar mint">D</span><b>Dani</b></div>
-          <div class="sticker members member-three"><span class="avatar pink">M</span><b>Maya</b></div>
-          <div class="coin coin-one">12 €</div><div class="coin coin-two">12 €</div><div class="coin coin-three">12 €</div>
-          <div class="sticker debt debt-one"><span class="avatar peach">N</span><b>+12 €</b></div>
-          <div class="sticker debt debt-two"><span class="avatar pink">M</span><b>−12 €</b></div>
-          <div class="debt-flash">✓</div>
-          <div class="sticker notice notice-one"><img class="bill-icon" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="44" loading="lazy"><div><b data-copy="motionHome">Home</b><span data-copy="motionRent">Rent is due tomorrow</span></div></div>
-          <div class="sticker notice notice-two"><img class="bill-icon" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="44" loading="lazy"><div><b>DivZplit</b><span data-copy="motionNotice">Nora added an expense</span></div></div>
-        </div>
-        <div class="copy-rail">
-          <section class="caption"><div class="copy">
-            <h1 data-copy="motionTitle">Shared expenses</h1>
-            <a class="scroll-hint" href="#motion-expenses"><span data-copy="motionScroll">Scroll to explore</span> <span aria-hidden="true">⌄</span></a>
-          </div></section>
-          <section class="caption"><div class="copy"><h2 data-copy="motionProblem">Who paid for what?</h2></div></section>
-          <section class="caption"><div class="copy"><h2 data-copy="motionGroup">Create a group</h2><p data-copy="motionGroupNote">Home · 4 people</p></div></section>
-          <section class="caption"><div class="copy"><h2 data-copy="motionExpense">Add an expense</h2><p data-copy="motionExpenseNote">Dinner · €48 split four ways</p></div></section>
-          <section class="caption"><div class="copy"><h2 data-copy="motionSplit">Split the costs</h2><p data-copy="motionSplitNote">Totals by category</p></div></section>
-          <section class="caption"><div class="copy"><h2 data-copy="motionSettle">Settle up</h2></div></section>
-          <section class="caption"><div class="copy"><h2 data-copy="motionReminder">Reminders</h2></div></section>
-          <section class="caption"><div class="copy">
-            <h2 data-copy="motionEnd">All square</h2>
-          </div></section>
+          <div class="phone-anchor" aria-hidden="true" lang="en">
+  <div class="scene-device">
+    <div class="scene-artwork">
+      <svg class="phone-symbols" width="0" height="0"><defs><symbol id="phone-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H15v-7H9v7H3z"/></symbol><symbol id="phone-users" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5v2zm13 0h7v-2a5 5 0 0 0-5-5h-2"/></symbol><symbol id="phone-add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12h8m-4-4v8" stroke="white"/></symbol><symbol id="phone-person" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M6 18a6 6 0 0 1 12 0"/></symbol><symbol id="phone-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></symbol><symbol id="phone-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="phone-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="phone-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="phone-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="phone-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="phone-more" viewBox="0 0 24 24"><path d="M5 12h.01m7 0h.01m7 0h.01" stroke-width="2.5"/></symbol><symbol id="phone-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="phone-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 2 3-2 3 1 2-3-1-3 2-2-2-3-3-1-1-3Z"/></symbol><symbol id="phone-task" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3 3 7-7"/></symbol><symbol id="phone-cart" viewBox="0 0 24 24"><path d="M3 3h2l3 12h10l3-9H6M9 21h.01M18 21h.01"/></symbol><symbol id="phone-poll" viewBox="0 0 24 24"><path d="M5 21V11m7 10V3m7 18v-7"/></symbol><symbol id="phone-plane" viewBox="0 0 24 24"><path d="m2 12 8 1 5 7h3l-2-7h4a1 1 0 0 0 0-2h-4l2-7h-3l-5 7-8 1Z"/></symbol><symbol id="phone-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol><symbol id="phone-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol><symbol id="phone-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="phone-receipt" viewBox="0 0 24 24"><path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2-3-2Zm4 6h6m-6 4h6"/></symbol><symbol id="phone-food" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 2-4 5-4 9h4"/></symbol><symbol id="phone-wifi" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0m-9 4a5 5 0 0 1 6 0m-3 3h.01"/></symbol></defs></svg>
+      <div class="phone-status"><span>9:36</span><div><i class="phone-signal"></i><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-wifi"/></svg><i class="phone-battery">34</i></div></div>
+      <div class="phone-pages"><div class="phone-screen phone-friends" data-screen="friends" data-visible>
+  <h2>Friends</h2>
+  <div class="phone-line phone-actions"><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-search"/></svg></span><span class="phone-chip "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-plus"/></svg>Add friends</span></div>
+  <div class="phone-card friends-balance">
+    <strong>Total balance</strong><small class="negative">You owe</small><b class="negative">€55.75</b>
+  </div>
+  <ul class="phone-card">
+
+  <li class="phone-row">
+    <span class="phone-avatar violet">M</span><div class="phone-row-text"><strong>Marta</strong><small>@marta</small></div>
+    <span class="phone-value positive"><small>Owes you</small><b>€6.00</b></span>
+  </li>
+
+  <li class="phone-row">
+    <span class="phone-avatar violet">P</span><div class="phone-row-text"><strong>Pablo</strong><small>@pablo</small></div>
+    <span class="phone-value negative"><small>You owe</small><b>€61.75</b></span>
+  </li>
+  </ul>
+  <p class="phone-show-settled">Show settled friends</p></div><div class="phone-screen phone-plans" data-screen="plans">
+  <div class="phone-line phone-title-line"><h2>Plans</h2><span class="phone-chip phone-new-group"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-plus"/></svg>New group</span></div>
+  <ul class="phone-card">
+
+  <li class="phone-row">
+    <img class="phone-cover" src="./assets/landing/demo-travel.webp" width="96" height="96" alt="" decoding="async" fetchpriority="low"><div class="phone-row-text"><strong>Lisbon Getaway</strong><small>Trip · Lisbon, Portugal<br>4 people · 30 Oct</small></div>
+    <span class="phone-value negative"><b>−€61.75</b></span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+
+  <li class="phone-row">
+    <img class="phone-cover" src="./assets/landing/demo-home.webp" width="96" height="96" alt="" decoding="async" fetchpriority="low"><div class="phone-row-text"><strong>Our Little Place</strong><small>Shared home · Madrid, Spain<br>2 people</small></div>
+    <span class="phone-value muted"><b>Settled up</b></span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+
+  <li class="phone-row">
+    <img class="phone-cover" src="./assets/landing/demo-summer.webp" width="96" height="96" alt="" decoding="async" fetchpriority="low"><div class="phone-row-text"><strong>A Slow Summer</strong><small>Trip · Costa Brava, Spain<br>4 people</small></div>
+    <span class="phone-value muted"><b>Settled up</b></span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+  </ul></div><div class="phone-screen phone-group" data-screen="group">
+  <div class="phone-line phone-actions"><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-back"/></svg></span><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-settings"/></svg></span></div>
+  <h2>Lisbon Getaway</h2>
+  <div class="phone-trip-balance">
+    <span><i></i>You owe 1 person</span><b>€61.75</b>
+    <div class="phone-line"><span class="phone-chip ">Settle up</span><div class="phone-members"><span class="phone-avatar violet">AL</span><span class="phone-avatar pink">MA</span><span class="phone-avatar blue">PA</span><span class="phone-avatar peach">LU</span></div></div>
+  </div>
+  <div class="phone-shortcuts"><span data-shortcut="task"><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-task"/></svg></span>Tasks</span><span data-shortcut="cart"><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-cart"/></svg></span>Shopping</span><span data-shortcut="poll"><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-poll"/></svg></span>Vote</span></div>
+  <div class="phone-line phone-list-heading"><span>RECENT EXPENSES</span><b>View all</b></div>
+  <ul class="phone-card">
+
+  <li class="phone-row">
+    <span class="phone-tag violet"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-home"/></svg></span><div class="phone-row-text"><strong>Alfama Apartment</strong><small>You paid €43.00 · 30 Oct</small></div>
+    <span class="phone-value positive"><small>You lent</small><b>€32.25</b></span>
+  </li>
+  <li class="phone-row">
+    <span class="phone-tag blue"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-plane"/></svg></span><div class="phone-row-text"><strong>Flights</strong><small>Pablo paid €312.00 · 29 Oct</small></div>
+    <span class="phone-value negative"><small>You owe</small><b>€78.00</b></span>
+  </li>
+  <li class="phone-row">
+    <span class="phone-tag peach"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-food"/></svg></span><div class="phone-row-text"><strong>Dinner Reservation</strong><small>Marta paid €64.00 · 28 Oct</small></div>
+    <span class="phone-value negative"><small>You owe</small><b>€16.00</b></span>
+  </li>
+  </ul></div><div class="phone-screen phone-tasks" data-screen="tasks">
+  <div class="phone-line phone-actions"><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-back"/></svg></span><div><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-more"/></svg></span><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-plus"/></svg></span></div></div>
+  <h2>Tasks</h2><p class="phone-subtitle">Lisbon Getaway</p>
+  <span class="phone-label">To do</span>
+  <ul class="phone-card">
+
+  <li class="phone-row">
+    <i class="phone-check-circle"></i><div class="phone-row-text"><strong>Find places for dinner</strong></div>
+    <span class="phone-avatar pink">MA</span>
+  </li>
+
+  <li class="phone-row">
+    <i class="phone-check-circle"></i><div class="phone-row-text"><strong>Make the trip playlist</strong></div>
+    <span class="phone-avatar peach">LU</span>
+  </li>
+  </ul>
+  <div class="phone-line phone-completed"><span>Completed (2)</span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg></div></div><div class="phone-screen phone-activity" data-screen="activity">
+  <div class="phone-line phone-title-line"><h2>Activity</h2><b>Lisbon Getaway <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-down"/></svg></b></div>
+  <div class="phone-segmented"><span>Week</span><span class="selected">Month</span><span>Year</span></div>
+  <div class="phone-line phone-month"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-back"/></svg><b>October 2026 <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-down"/></svg></b><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg></div>
+  <div class="phone-total"><b>419.00 <small>EUR</small></b><span>Your share <strong>€104.75</strong></span></div>
+  <div class="phone-card phone-line phone-expense-count"><b>3 expenses</b><small>0 awaiting confirmation</small></div>
+  <div class="phone-card phone-breakdown">
+    <div class="phone-segmented"><span class="selected">Categories</span><span>Who paid</span></div>
+    <div class="phone-chart"><div class="phone-chart-ring"></div><div><span>Group total</span><b>€419.00</b></div></div>
+    <ul class="phone-categories">
+      <li><i></i><span>Transport</span><b>€312.00</b><small>74%</small></li><li><i></i><span>Food</span><b>€64.00</b><small>15%</small></li><li><i></i><span>Accommodation</span><b>€43.00</b><small>10%</small></li>
+    </ul>
+  </div>
+  <span class="phone-label">Recent</span>
+  <ul class="phone-card">
+
+  <li class="phone-row">
+    <span class="phone-tag violet"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-receipt"/></svg></span><div class="phone-row-text"><strong>Alfama Apartment</strong><small>30 Oct · You paid</small></div>
+    <span class="phone-value positive"><b>+€32.25</b></span>
+  </li>
+  <li class="phone-row">
+    <span class="phone-tag violet"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-receipt"/></svg></span><div class="phone-row-text"><strong>Flights</strong><small>29 Oct · Pablo paid</small></div>
+    <span class="phone-value negative"><b>−€78.00</b></span>
+  </li>
+  <li class="phone-row">
+    <span class="phone-tag violet"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-receipt"/></svg></span><div class="phone-row-text"><strong>Dinner Reservation</strong><small>28 Oct · Marta paid</small></div>
+    <span class="phone-value negative"><b>−€16.00</b></span>
+  </li>
+  </ul></div></div>
+      <div class="phone-dock" data-tab="home"><i></i><span data-tab-icon="home"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-home"/></svg>Home</span><span data-tab-icon="plans"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-users"/></svg>Plans</span><span data-tab-icon="add"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-add"/></svg>Add</span><span data-tab-icon="activity"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-bars"/></svg>Activity</span><span data-tab-icon="account"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-person"/></svg>Account</span></div>
+      <div class="phone-dimmer"></div>
+      <div class="phone-sheet phone-sheet-create" data-sheet="create"><span class="phone-handle"></span>
+  <div class="phone-line phone-sheet-head"><span>Cancel</span><strong>Create group</strong><span class="phone-create-submit">Create</span></div>
+  <div class="phone-card phone-name"><img class="phone-cover" src="./assets/landing/demo-travel.webp" width="96" height="96" alt="" decoding="async" fetchpriority="low"><span class="phone-name-text"><span>Group name</span><strong>Lisbon Getaway</strong></span></div>
+  <span class="phone-label">Group type</span>
+  <div class="phone-types">
+    <span class="selected"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-plane"/></svg>Trip<svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-check"/></svg></span>
+    <span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-home"/></svg>Shared home</span>
+    <span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-heart"/></svg>Couple</span>
+    <span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-users"/></svg>Plan with friends</span>
+  </div>
+  <div class="phone-card phone-line phone-setting"><span><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-calendar"/></svg>Add dates</span><i class="phone-toggle"></i></div>
+  <div class="phone-card phone-settings">
+    <div class="phone-line phone-setting"><b>Group currency</b><span>EUR <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-down"/></svg></span></div>
+    <div class="phone-line phone-setting"><b>Details</b><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-down"/></svg></div>
+  </div></div><div class="phone-sheet phone-sheet-add" data-sheet="add"><span class="phone-handle"></span>
+  <div class="phone-line phone-sheet-head"><strong>What would you like to add?</strong><span class="phone-icon-button "><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-close"/></svg></span></div>
+  <div class="phone-group-picker"><img class="phone-cover" src="./assets/landing/demo-travel.webp" width="96" height="96" alt="" decoding="async" fetchpriority="low">Add in Lisbon Getaway<svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-down"/></svg></div>
+  <div class="phone-add-expense"><span class="phone-tag violet"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-receipt"/></svg></span><strong>Add expense</strong><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg></div>
+  <ul class="phone-card">
+
+  <li class="phone-row">
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-person"/></svg><div class="phone-row-text"><strong>Direct expense</strong><small>Between two people, outside a group</small></div>
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+  <li class="phone-row">
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-task"/></svg><div class="phone-row-text"><strong>Task</strong></div>
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+  <li class="phone-row">
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-cart"/></svg><div class="phone-row-text"><strong>Shopping list</strong></div>
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+  <li class="phone-row">
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-poll"/></svg><div class="phone-row-text"><strong>Poll</strong></div>
+    <svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-next"/></svg>
+  </li>
+  </ul>
+  <span class="phone-label">Groups</span>
+  <div class="phone-card phone-create-link"><svg class="phone-icon" viewBox="0 0 24 24"><use href="#phone-users"/></svg>Create</div></div>
+    </div>
+  </div>
+</div>
         </div>
       </div>
       <div class="chapters" aria-hidden="true">
-        <div class="chapter" id="inicio"></div>
-        <div class="chapter" id="motion-expenses"></div>
-        <div class="chapter" id="grupo"></div>
-        <div class="chapter" id="anadir"></div>
-        <div class="chapter" id="dividir"></div>
-        <div class="chapter" id="saldar"></div>
-        <div class="chapter" id="recordatorios"></div>
-        <div class="chapter" id="cierre"></div>
+        <div class="chapter" id="inicio" data-screen-name="friends" data-tab="home"></div>
+        <div class="chapter" id="motion-expenses" data-screen-name="plans" data-tab="plans"></div>
+        <div class="chapter" id="grupo" data-screen-name="plans" data-tab="plans" data-sheet-name="create"></div>
+        <div class="chapter" id="saldar" data-screen-name="group" data-tab="plans"></div>
+        <div class="chapter" id="anadir" data-screen-name="group" data-tab="plans" data-sheet-name="add"></div>
+        <div class="chapter" id="tasks" data-screen-name="tasks" data-tab="plans"><span class="chapter-alias" id="recordatorios"></span></div>
+        <div class="chapter" id="dividir" data-screen-name="activity" data-tab="activity"><span class="chapter-alias" id="cierre"></span></div>
       </div>
     </div>
   <section class="section landing-overview" id="caracteristicas" aria-labelledby="overview-title">

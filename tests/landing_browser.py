@@ -45,7 +45,7 @@ with sync_playwright() as p:
   assert page.locator('.experience .launch-store').count()==0 and page.locator('.final-section .launch-store').count()==2
   assert page.locator('[data-legal=deletion]').get_attribute('href').endswith('/delete-account/' if language=='en' else '/eliminar-cuenta/'+language+'/')
   assert calls==[],calls
-  c.close();print('PASS landing',language,'responsive, native FAQ, interactive preview calculator, photos only in the opening, menu, reduced motion and no backend requests')
+  c.close();print('PASS landing',language,'responsive, native FAQ, interactive preview calculator, English phone preview, menu, reduced motion and no backend requests')
  # Explicit selection is reused by the actual application.
  c=browser.new_context(locale='es-ES',viewport={'width':1200,'height':900},reduced_motion='reduce')
  c.route('**/config.js',lambda route:route.fulfill(content_type='text/javascript',body="export const cloudConfig={url:'https://nexo-test.supabase.co',publishableKey:'sb_publishable_fixture'};"))
@@ -56,26 +56,83 @@ with sync_playwright() as p:
  c.close();print('PASS explicit language and registration route are shared with app; app assets and legal URLs remain valid')
  c=browser.new_context(java_script_enabled=False,viewport={'width':393,'height':852});page=c.new_page();page.goto(BASE);expect(page.locator('html')).to_have_attribute('lang','en');expect(page.locator('h1')).to_contain_text('Shared expenses');expect(page).to_have_title('DivZplit');assert page.locator('link[rel=icon]').get_attribute('href').split('?')[0]=='./assets/app-icon-192.png';assert page.locator('link[rel=icon]').get_attribute('sizes')=='192x192';page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible();assert page.locator('.nav-actions [data-app-link=signup]').get_attribute('href')=='./app/#registro';c.close()
  print('PASS English marketing content and PNG favicon, calls to action and FAQ work without JavaScript')
- # The animated stage shares the official header and leaves the rest of the landing reachable.
+ # Scroll and chapter links drive the phone UI in both directions.
  c=browser.new_context(locale='es-ES',viewport={'width':390,'height':844})
  page=c.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+ requests=[]
+ page.on('request',lambda request:requests.append(request.url))
  page.goto(BASE);expect(page.locator('#immersive')).to_have_class('experience is-animated')
- for index,shot in enumerate(['split-expenses','split-your-way','create-a-group','add-expenses','track-spending','settle-up','split-expenses','group-settings']):
-  page.evaluate("""index=>{
-   const hero=document.querySelector('#immersive'), stage=hero.querySelector('.stage'), chapter=hero.querySelectorAll('.chapter')[index];
-   window.scrollTo({top:Math.min(hero.offsetHeight-stage.offsetHeight,chapter.offsetTop+chapter.offsetHeight*.63),behavior:'instant'});
-  }""", index)
-  shot=page.locator(f'[data-scene-shot="{shot}"]')
-  expect(shot).to_have_css('opacity','1',timeout=2000)
-  expect(page.locator(f'.caption:nth-child({index+1}) .copy')).to_have_css('opacity','1',timeout=2000)
+ assert page.locator('.scene-artwork img:not(.phone-cover)').count()==0
+ assert not any('/vendor/landing-motion/' in url or '/assets/landing/app-' in url for url in requests),requests
+ scenes=[
+  ('inicio','friends',None,'Friends'),
+  ('motion-expenses','plans',None,'Lisbon, Portugal'),
+  ('grupo','plans','create','Create group'),
+  ('saldar','group',None,'Alfama Apartment'),
+  ('anadir','group','add','What would you like to add?'),
+  ('tasks','tasks',None,'Find places for dinner'),
+  ('dividir','activity',None,'Accommodation'),
+ ]
+ visible_screen=page.locator('[data-screen][data-visible]')
+ visible_sheet=page.locator('[data-sheet][data-visible]')
+
+ def jump(id):
+  page.evaluate("id=>document.getElementById(id).scrollIntoView({behavior:'instant'})",id)
+  expect(page.locator('.step-links [aria-current=step]')).to_have_attribute('href','#'+id)
+  expect(page.locator('.caption[data-visible]')).to_have_count(1)
+
+ for index,(id,screen,sheet,label) in enumerate(scenes):
+  jump(id)
+  expect(page.locator('.caption[data-visible]')).to_have_count(1)
+  expect(page.locator(f'.caption:nth-child({index+1})')).to_have_css('visibility','visible')
+  expect(visible_screen).to_have_attribute('data-screen',screen)
+  if sheet:
+   expect(visible_sheet).to_have_attribute('data-sheet',sheet)
+   expect(visible_sheet).to_contain_text(label)
+  else:
+   expect(visible_sheet).to_have_count(0)
+   expect(visible_screen).to_contain_text(label)
+  expect(page.locator('.step-links [aria-current=step]')).to_have_attribute('href','#'+id)
   assert page.locator('.stage').evaluate('(el)=>Math.abs(el.getBoundingClientRect().top-document.querySelector("#site-header").offsetHeight)<2')
-  assert shot.evaluate('(el)=>el.naturalWidth>0')
- expect(page.get_by_text('Maya',exact=True)).to_have_count(1)
+ expect(page.locator('.phone-dock')).to_have_attribute('data-tab','activity')
+ expect(page.locator('a[href="#tasks"]').first).to_have_accessible_name('Share the to-do list')
+ page.locator('.step-links a[href="#tasks"]').focus()
+ page.keyboard.press('Enter')
+ page.wait_for_function("""() => Math.abs(document.querySelector('#tasks').getBoundingClientRect().top
+     - document.querySelector('#site-header').offsetHeight) < 2""")
+ expect(page.locator('.step-links [aria-current=step]')).to_have_attribute('href','#tasks')
+ expect(visible_screen).to_have_count(1)
+ expect(visible_screen).to_have_attribute('data-screen','tasks')
+
+ # Check the Add sheet at an intermediate scroll position, then rewind and reopen it.
+ jump('saldar')
+ expect(visible_screen).to_have_attribute('data-screen','group')
+ page.evaluate("""() => {
+  const group = document.querySelector('#saldar');
+  const add = document.querySelector('#anadir');
+  const gap = add.offsetTop - group.offsetTop;
+  scrollBy({top: gap * .73, behavior: 'instant'});
+ }""")
+ expect(visible_sheet).to_have_attribute('data-sheet','add')
+ assert visible_sheet.evaluate("""el => {
+  const offset = new DOMMatrix(getComputedStyle(el).transform).m42;
+  return offset > 2 && offset < el.offsetHeight - 2;
+ }""")
+ assert .05 < float(page.locator('.phone-dimmer').evaluate('el=>getComputedStyle(el).opacity')) < .98
+ jump('saldar')
+ expect(visible_sheet).to_have_count(0)
+ jump('anadir')
+ expect(visible_sheet).to_have_attribute('data-sheet','add')
+ expect(visible_sheet).to_have_css('transform','none')
+ page.emulate_media(reduced_motion='reduce')
+ jump('grupo')
+ expect(visible_sheet).to_have_attribute('data-sheet','create')
+ assert page.locator('#immersive').evaluate('el=>el.getAnimations({subtree:true}).length')==0
  for label,title in [('Soon on Google Play','Coming soon on Google Play'),('Soon on the App Store','Coming soon on the App Store')]:
   page.get_by_role('button',name=label,exact=True).click()
   expect(page.get_by_role('dialog',name=title)).to_be_visible()
   page.keyboard.press('Escape')
   expect(page.get_by_role('dialog')).to_have_count(0)
- c.close();print('PASS all eight scroll scenes, sticky phone, English-first copy and both store notices')
+ c.close();print('PASS seven scroll scenes, native-style sheet progress, reverse scroll, keyboard, reduced motion and both store notices')
  assert not errors,errors
  browser.close()
