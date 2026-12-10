@@ -133,6 +133,11 @@ with sync_playwright() as p:
   expect(page.get_by_role('dialog',name=title)).to_be_visible()
   page.keyboard.press('Escape')
   expect(page.get_by_role('dialog')).to_have_count(0)
- c.close();print('PASS seven scroll scenes, native-style sheet progress, reverse scroll, keyboard, reduced motion and both store notices')
+ page.emulate_media(reduced_motion='no-preference')
+ page.goto(BASE+'?lang=en#anadir')
+ expect(page.locator('.step-links [aria-current=step]')).to_have_count(1)
+ expect(page.locator('.step-links [aria-current=step][href="#anadir"]')).to_have_count(1)
+ expect(visible_sheet).to_have_attribute('data-sheet','add')
+ c.close();print('PASS seven scroll scenes, native-style sheet progress, reverse scroll, keyboard, reduced motion, deep links and both store notices')
  assert not errors,errors
  browser.close()

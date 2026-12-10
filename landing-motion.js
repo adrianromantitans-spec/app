@@ -32,13 +32,13 @@ const press = {transform: ['scale(1)', 'scale(.91)', 'scale(1)']};
 let starts = [];
 let top = 0;
 let frame = 0;
-let active = -1;
+let active = 0;
 let rendered = '';
 let tracks = [];
 
 function setActive(index) {
   if (active === index) return;
-  if (active >= 0) links[active].removeAttribute('aria-current');
+  links[active].removeAttribute('aria-current');
   links[index].setAttribute('aria-current', 'step');
   dock.dataset.tab = scenes[index].tab;
   hint.setAttribute('href', links[index + 1]?.getAttribute('href') ?? '#como-funciona');
