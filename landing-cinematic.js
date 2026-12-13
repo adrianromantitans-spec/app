@@ -16,30 +16,20 @@ export function transitionPage(update) {
 
 function intro() {
   const main = document.querySelector('#main');
-  if (location.hash || scrollY > 2 || document.hidden) return;
-  if (reduce.matches) {
-    main.animate({opacity:[.96,1]},200);
+  const mode = root.dataset.intro;
+  if (!mode) return;
+  const overlay = document.querySelector('.cinema-intro');
+  if (scrollY > 2 || document.hidden) {
+    delete root.dataset.intro;
     return;
   }
-  let returning = false;
+  const returning = mode === 'micro';
   try {
-    returning = sessionStorage.getItem('divzplit-marketing-intro') === '1';
     sessionStorage.setItem('divzplit-marketing-intro','1');
   } catch { /* Storage is optional in private browsing. */ }
   const headerBrand = document.querySelector('.site-header .brand');
-  const overlay = document.createElement('div');
-  overlay.className = 'cinema-intro' + (returning ? ' cinema-micro' : '');
-  overlay.setAttribute('aria-hidden','true');
-  overlay.innerHTML = '<div class="intro-field"></div><div class="intro-glow"></div><div class="intro-brand"><div class="intro-icon"><i></i><i></i></div><div class="intro-word"></div></div>';
   const badge = overlay.querySelector('.intro-icon');
-  badge.append(headerBrand.querySelector('img').cloneNode(true));
   const word = overlay.querySelector('.intro-word');
-  for (const letter of headerBrand.querySelector('.wordmark').textContent) {
-    const span = document.createElement('span');
-    span.textContent = letter;
-    word.append(span);
-  }
-  document.body.append(overlay);
   const mark = overlay.querySelector('.intro-brand');
   const total = duration(returning ? '--intro-micro' : '--intro-time');
   const handoff = total * (returning ? .32 : .68);
@@ -53,7 +43,7 @@ function intro() {
     transition?.skipTransition();
     if (event) phoneArrival?.cancel();
     root.classList.remove('brand-flight','brand-arrived','micro-flight');
-    overlay.remove();
+    delete root.dataset.intro;
     if (document.activeElement === document.body && !location.hash) main.focus({preventScroll:true});
   }
   for (const type of ['pointerdown','click','touchstart','wheel','scroll','keydown','pagehide']) window.addEventListener(type,finish,options);
@@ -115,9 +105,8 @@ function headline() {
 }
 
 function sections() {
-  const targets = document.querySelectorAll('.landing-overview .landing-showcase>*,.sample-expenses li,.landing-demo .demo-shell,.landing-scenario-grid article,.landing-scenario-grid article p,.faq-heading,.site-footer .container');
+  const targets = document.querySelectorAll('.landing-overview .landing-showcase>*,.sample-expenses li,.landing-scenario-grid article,.landing-scenario-grid article p,.faq-heading,.site-footer .container');
   const native = CSS.supports('animation-timeline: view()');
-  const release = document.querySelector('.landing-release');
   const nav = document.querySelector('#main-navigation');
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map(link => document.querySelector(link.hash));
@@ -159,9 +148,6 @@ function sections() {
           template.replaceWith(template.content);
           observer.unobserve(target);
         }
-      } else if (target === release) {
-        release.classList.toggle('on-screen',isIntersecting);
-        if (isIntersecting) release.querySelector('.launch-stores').classList.add('shimmer');
       } else if (isIntersecting) near.add(target);
       else {
         near.delete(target);
@@ -175,11 +161,9 @@ function sections() {
     if (!native) observer.observe(node);
   }
   document.querySelectorAll('.plan-photo').forEach(photo=>observer.observe(photo));
-  observer.observe(release);
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
   document.addEventListener('landing-language-changed',schedule);
-  document.addEventListener('visibilitychange',()=>root.classList.toggle('page-hidden',document.hidden));
   document.fonts.ready.then(schedule);
   schedule();
 }
@@ -187,7 +171,7 @@ function sections() {
 function pointers() {
   const stage = document.querySelector('.stage');
   const phone = stage.querySelector('.scene-device');
-  const cta = document.querySelector('.nav-actions .button-primary');
+  const cta = document.querySelector('.hero-download .play-link');
   const card = document.querySelector('.sample-expenses');
   let x=0,y=0,targetX=0,targetY=0,frame=0;
   function tick() {
@@ -225,24 +209,6 @@ function pointers() {
   finePointer.addEventListener('change',reset);
 }
 
-function dialogMotion() {
-  const dialog=document.querySelector('#store-info');
-  let exit;
-  new MutationObserver(()=>{
-    if (dialog.open && !reduce.matches) dialog.animate({opacity:[0,1],transform:['scale(.96)','none']},{duration:durationS(),easing:expo()});
-  }).observe(dialog,{attributes:true,attributeFilter:['open']});
-  function close(event) {
-    if (reduce.matches) return;
-    event.preventDefault();
-    if (exit) return;
-    dialog.classList.add('closing');
-    exit=dialog.animate({opacity:[1,0],transform:['none','scale(.96)']},{duration:duration('--dur-xs'),fill:'forwards'});
-    exit.onfinish=()=>{dialog.close();dialog.classList.remove('closing');exit.cancel();exit=null;};
-  }
-  dialog.addEventListener('cancel',close);
-  dialog.querySelector('form').addEventListener('submit',close);
-}
-
 function faqFallback() {
   if (CSS.supports('interpolate-size: allow-keywords') && CSS.supports('selector(details::details-content)')) return;
   for (const item of document.querySelectorAll('.faq-item')) {
@@ -268,7 +234,6 @@ export function setupCinema() {
   headline();
   sections();
   pointers();
-  dialogMotion();
   faqFallback();
   // Native chapter links retain smooth scrolling and keyboard/history behavior.
   document.querySelectorAll('.nav-links a[href^="#"],footer a[href^="#"]').forEach(link=>{

@@ -55,7 +55,7 @@ function setActive(index) {
   links[active].removeAttribute('aria-current');
   links[index].setAttribute('aria-current', 'step');
   dock.dataset.tab = scenes[index].tab;
-  hint.setAttribute('href', links[index + 1]?.getAttribute('href') ?? '#como-funciona');
+  hint.setAttribute('href', links[index + 1]?.getAttribute('href') ?? '#caracteristicas');
   active = index;
 }
 
