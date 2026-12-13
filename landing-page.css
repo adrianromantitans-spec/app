@@ -753,3 +753,125 @@ html.brand-flight {view-transition-name:none}
 }
 :is(#demo-share,#demo-balance)[data-display]{position:relative;color:transparent;font-variant-numeric:tabular-nums}
 :is(#demo-share,#demo-balance)[data-display]::after{content:attr(data-display);content:attr(data-display) / "";position:absolute;inset:0;color:#522089}
+
+/* The first frame comes from HTML and CSS so delayed modules cannot flash the hero. */
+.cinema-intro {display:none}
+html[data-intro] .cinema-intro {
+  display:grid;
+  animation:intro-timeout 4s steps(1,end) forwards;
+}
+@keyframes intro-timeout {to{visibility:hidden}}
+html[data-intro] .intro-brand {color:#fcfaff}
+html[data-intro] .intro-icon img,html[data-intro] .intro-icon i,html[data-intro] .intro-word span {opacity:0}
+html[data-intro] .intro-glow::before {opacity:.045}
+html[data-intro="micro"] .intro-icon img,html[data-intro="micro"] .intro-word span {opacity:1}
+html[data-intro="micro"] :is(.intro-glow,.intro-icon i,.intro-icon::after) {display:none}
+html[data-intro="micro"] .intro-field {background:#271638}
+@media (prefers-reduced-motion:reduce) {
+  html[data-intro] .cinema-intro {display:none}
+}
+
+:root {--store-paper:#fcfaff;--store-ink:#20142d;--store-night:#160d24;--store-bright:#dbb8ff}
+body {background:var(--store-paper)}
+.site-header,.site-header.is-scrolled {background:#fcfaff}
+.nav-bar {min-height:74px}
+.nav-actions {gap:12px}
+.nav-links {margin-inline:auto}
+.nav-links>a {font-size:13px;font-weight:720}
+.play-link {
+  display:inline-grid;place-items:center;vertical-align:middle;border-radius:12px;
+  transition:transform var(--dur-s) var(--ease-out-expo),box-shadow var(--dur-s);
+}
+.play-link:hover {transform:translateY(-3px)}
+.play-link:active {transform:scale(.97)}
+.play-link:focus-visible {outline:3px solid #9a55ee;outline-offset:4px}
+.play-icon {width:44px;height:44px;background:white;border:1px solid #e8def2;box-shadow:0 3px 8px #2c144e0e}
+.play-icon img {width:20px;height:auto}
+.play-badge img {width:176px;height:auto}
+.play-badge {box-shadow:0 8px 26px #09001250}
+.hero-download {margin-top:27px}
+#immersive .stage {
+  border-radius:0 0 clamp(22px,4vw,62px) clamp(22px,4vw,62px);
+  color:#fff9ff;
+  background:
+    radial-gradient(ellipse at 74% 60%,#6c32a4 0%, #492169 24%, transparent 58%),
+    radial-gradient(ellipse at 92% 10%,#a353c74a,transparent 46%),
+    linear-gradient(140deg,#160d24 18%,#241338 67%,#361f49);
+}
+#immersive .stage::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#e0b7ff12 1px,transparent 1px),linear-gradient(90deg,#e0b7ff12 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse at 78% 57%,black,transparent 62%);
+}
+#immersive .stage-inner {width:min(1210px,calc(100% - 112px))}
+#immersive .copy h1 {font-size:clamp(3.35rem,6.7vw,6.35rem);line-height:.96;letter-spacing:-.08em}
+#immersive .hero-word:nth-last-child(-n+2) {color:var(--store-bright)}
+#immersive .copy p {color:#dfd1e8}
+#immersive .scroll-hint {color:#e5caed}
+#immersive .step-links a::after {background:#ae93c5}
+#immersive .step-links a[aria-current]::after {background:#e2c3ff}
+#immersive .phone-anchor::before {
+  border-color:#eccfff49;
+  box-shadow:0 0 0 26px #dca4ff14,0 0 0 53px #dca4ff0b,0 0 95px #d783ff45;
+  transform:translate(-50%,-50%) rotate(-24deg);
+}
+#immersive .scene-device {box-shadow:0 45px 75px -30px #030107bf,0 0 48px #b277f34b}
+.landing-overview {position:relative;padding-block:clamp(65px,9vw,132px)}
+.legacy-section {position:absolute;top:0}
+.sample-expenses {background:linear-gradient(145deg,#fff 25%,#f0e2fd);border:1px solid #eee1fa;box-shadow:0 23px 65px #49246519}
+.landing-scenarios {padding-block:26px clamp(65px,8vw,116px)}
+.landing-scenario-grid {gap:22px}
+.landing-scenario-grid article {padding:12px 12px 24px;border-radius:24px;box-shadow:0 8px 36px #4f27500c}
+.landing-scenario-grid :is(h3,p) {margin-inline:10px}
+.landing-scenario-grid h3 {font-size:1.24rem;line-height:1.22;letter-spacing:-.03em}
+.plan-photo {border-radius:16px}
+.landing-release {padding-block:clamp(45px,7vw,96px)}
+.landing-release>.container {
+  display:grid;justify-items:center;gap:22px;padding:clamp(42px,8vw,84px) 25px;
+  background:radial-gradient(ellipse at 50% 12%,#623693,#281538 62%,#1d102c);
+  border:0;border-radius:clamp(25px,4vw,52px);
+}
+.landing-release h2 {color:#fff7ff;max-width:18ch;text-wrap:balance}
+.release-mark {grid-row:1;border-radius:16px;box-shadow:0 12px 28px #0801106b}
+.site-footer .play-icon {margin-top:7px}
+@media (max-width:900px){
+  #immersive .stage-inner {width:calc(100% - 42px)}
+  .nav-links>a {font-size:11px}
+}
+@media (max-width:720px) and (min-height:500px){
+  #immersive .stage {background:radial-gradient(ellipse at 50% 67%,#653391,#381e54 45%,#1b102b 81%)}
+  #immersive .stage-inner {padding-top:18px}
+  #immersive .copy h1 {font-size:clamp(2.5rem,9vw,3.8rem)}
+  #immersive .copy p {max-width:35ch}
+  #immersive .phone-anchor {width:min(252px,61vw,calc((var(--stage-height) - 240px)*.46))}
+  .hero-download {margin-top:15px}
+  .play-badge img {width:150px}
+}
+@media(max-width:720px) and (min-height:500px) and (max-height:680px){
+  #immersive .copy h1 {font-size:clamp(1.95rem,7.5vw,2.7rem)}
+  #immersive .phone-anchor {width:min(180px,54vw,calc((var(--stage-height) - 202px)*.46))}
+  .hero-download {margin-top:10px}
+  .hero-download img {width:123px}
+}
+@media(max-height:499px){
+  #immersive .copy h1 {font-size:clamp(1.8rem,5.5vw,3rem)}
+  .hero-download {margin-top:12px}
+  .hero-download img {width:126px}
+}
+/* A centered camera cutout and gesture bar frame the Android preview. */
+#immersive .phone-status::before {
+  width:3.1cqw;height:3.1cqw;inset-block-start:5cqw;
+  background:radial-gradient(circle at 42% 42%,#464055 8%,#16131d 35%,#0d0a12 70%);
+}
+#immersive .scene-artwork::after {
+  content:"";position:absolute;z-index:7;left:34%;right:34%;bottom:1.55cqw;
+  height:.65cqw;border-radius:20px;background:#1a1523;pointer-events:none;
+}
+@media(max-width:360px) {
+  .nav-bar {gap:7px}
+  .nav-actions {gap:7px}
+  .site-header .wordmark {font-size:23px}
+  .site-header .brand-logo {width:31px;height:31px}
+  .nav-actions :is(.play-icon,.menu-toggle) {width:39px;height:39px}
+}
