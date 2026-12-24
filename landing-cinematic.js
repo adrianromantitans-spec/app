@@ -171,7 +171,6 @@ function sections() {
 function pointers() {
   const stage = document.querySelector('.stage');
   const phone = stage.querySelector('.scene-device');
-  const cta = document.querySelector('.hero-download .play-link');
   const card = document.querySelector('.sample-expenses');
   let x=0,y=0,targetX=0,targetY=0,frame=0;
   function tick() {
@@ -183,7 +182,6 @@ function pointers() {
   }
   function tilt(a,b) { targetX=a;targetY=b;if (!frame) frame=requestAnimationFrame(tick); }
   function reset() {
-    cta.style.removeProperty('translate');
     if (reduce.matches || !finePointer.matches) {
       cancelAnimationFrame(frame);
       frame=x=y=targetX=targetY=0;
@@ -191,13 +189,12 @@ function pointers() {
       phone.style.removeProperty('--yaw');
     } else tilt(0,0);
   }
-  for (const element of [stage,cta,card]) {
+  for (const element of [stage,card]) {
     element.addEventListener('pointermove',event=>{
       if (!finePointer.matches || reduce.matches || event.pointerType==='touch') return;
       const r=element.getBoundingClientRect();
       const u=(event.clientX-r.left)/r.width, v=(event.clientY-r.top)/r.height;
       if (element===stage) tilt((u-.5)*16,(.5-v)*12);
-      if (element===cta) cta.style.translate=`${(u-.5)*7}px ${(v-.5)*5}px`;
       if (element===card) {
         card.style.setProperty('--mx',u*100+'%');
         card.style.setProperty('--my',v*100+'%');

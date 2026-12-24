@@ -1,6 +1,6 @@
-import {landingCopy} from './landing-copy.js?v=play-1';
+import {landingCopy} from './landing-copy.js?v=stores-1';
 import {detectLanguage,languageLocales,languageSelection,rememberLanguage} from './language.js?v=languages-pt-fr-1';
-import {setupCinema, transitionPage} from './landing-cinematic.js?v=play-1';
+import {setupCinema, transitionPage} from './landing-cinematic.js?v=stores-1';
 let currentLanguage=detectLanguage([new URL(location.href).searchParams.get('lang'),languageSelection(),'en']);
 const languageSelect=document.querySelector('#landing-language');
 const header=document.querySelector('#site-header');

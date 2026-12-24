@@ -2,7 +2,10 @@
 import os
 from playwright.sync_api import sync_playwright,expect
 BASE=os.environ.get('LANDING_URL','http://127.0.0.1:3030/').rstrip('/')+'/'
-PLAY_STORE="https://play.google.com/store/apps/details?id=com.divzplit.app"
+STORES={
+ "app-store":"https://apps.apple.com/ro/app/divzplit/id6842396852",
+ "google-play":"https://play.google.com/store/apps/details?id=com.divzplit.app",
+}
 errors=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
@@ -14,13 +17,28 @@ with sync_playwright() as p:
   assert page.locator('.faq-item').count()==5
   assert page.locator('link[rel=canonical]').get_attribute('href')=='https://divzplit.com/'
   assert page.locator('a[href^="./app/"],[data-app-link],#demo-expense,#store-info').count()==0
-  assert page.locator('.play-link').count()==4
-  for store in page.locator('.play-link').all():
-   expect(store).to_have_attribute('href',PLAY_STORE)
-   assert store.get_attribute('aria-label')
+  assert page.locator('.store-link').count()==8
+  for store,url in STORES.items():
+   links=page.locator(f'.store-link[data-store="{store}"]')
+   expect(links).to_have_count(4)
+   for link in links.all():
+    expect(link).to_have_attribute('href',url)
+    assert link.get_attribute('aria-label')
+  expect(page.locator('.faq-answer').nth(3)).to_contain_text('App Store')
+  expect(page.locator('.faq-answer').nth(3)).to_contain_text('Google Play')
   page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible()
   for width in [320,375,430,768,1024,1440]:
-   page.set_viewport_size({'width':width,'height':852});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(locale,width)
+   page.set_viewport_size({'width':width,'height':852})
+   page.evaluate("scrollTo({top:0, behavior:'instant'})")
+   expect(page.locator('.step-links [aria-current=step]')).to_have_attribute('href','#inicio')
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(locale,width)
+   badges=page.locator('.hero-download a').evaluate_all("""links => links.map(link => {
+    const {top,right,bottom,left}=link.getBoundingClientRect();
+    return {top,right,bottom,left};
+   })""")
+   assert len(badges)==2, (locale,width,badges)
+   assert all(0<=badge['top']<badge['bottom']<=852 and 0<=badge['left']<badge['right']<=width for badge in badges),(locale,width,badges)
+   assert abs(badges[0]['top']-badges[1]['top'])<1,(locale,width,badges)
   page.set_viewport_size({'width':393,'height':852});page.evaluate('scrollTo(0,0)');page.locator('#menu-toggle').click();expect(page.locator('#menu-toggle')).to_have_attribute('aria-expanded','true');expect(page.locator('#main-navigation')).to_be_visible();page.keyboard.press('Escape');expect(page.locator('#menu-toggle')).to_have_attribute('aria-expanded','false')
   page.locator('#menu-toggle').click();page.locator('#main-navigation a[href="#planes"]').click();expect(page.locator('#menu-toggle')).to_have_attribute('aria-expanded','false')
   for section in page.locator('main>section').all():section.scroll_into_view_if_needed()
@@ -30,7 +48,7 @@ with sync_playwright() as p:
   assert page.locator('.experience h1').count()==1
   assert page.locator('[data-legal=deletion]').get_attribute('href').endswith('/delete-account/' if language=='en' else '/eliminar-cuenta/'+language+'/')
   assert calls==[],calls
-  c.close();print('PASS landing',language,'responsive, native FAQ, Google Play badges, English phone preview, menu, reduced motion and no backend requests')
+  c.close();print('PASS landing',language,'responsive, native FAQ, App Store and Google Play badges, English phone preview, menu, reduced motion and no backend requests')
  # Explicit selection is reused by the actual application.
  c=browser.new_context(locale='es-ES',viewport={'width':1200,'height':900},reduced_motion='reduce')
  c.route('**/config.js',lambda route:route.fulfill(content_type='text/javascript',body="export const cloudConfig={url:'https://nexo-test.supabase.co',publishableKey:'sb_publishable_fixture'};"))
@@ -39,7 +57,7 @@ with sync_playwright() as p:
  page.goto(BASE+'app/#registro');assert '/app/' in page.url and page.url.endswith('#registro');expect(page.locator('html')).to_have_attribute('lang','ro');expect(page.locator('input[name=email]')).to_be_visible();assert page.locator('#account-form a[href*="/privacidad/ro/"]').get_attribute('href').endswith('/privacidad/ro/')
  assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete&&i.naturalWidth>0)')
  c.close();print('PASS explicit language and registration route are shared with app; app assets and legal URLs remain valid')
- c=browser.new_context(java_script_enabled=False,viewport={'width':393,'height':852});page=c.new_page();page.goto(BASE);expect(page.locator('html')).to_have_attribute('lang','en');expect(page.locator('h1')).to_contain_text('Good plans. Fair splits.');expect(page).to_have_title('DivZplit');assert page.locator('link[rel=icon]').get_attribute('href').split('?')[0]=='./assets/app-icon-192.png';assert page.locator('link[rel=icon]').get_attribute('sizes')=='192x192';page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible();assert page.locator('.nav-actions .play-link').get_attribute('href')==PLAY_STORE;c.close()
+ c=browser.new_context(java_script_enabled=False,viewport={'width':393,'height':852});page=c.new_page();page.goto(BASE);expect(page.locator('html')).to_have_attribute('lang','en');expect(page.locator('h1')).to_contain_text('Good plans. Fair splits.');expect(page).to_have_title('DivZplit');assert page.locator('link[rel=icon]').get_attribute('href').split('?')[0]=='./assets/app-icon-192.png';assert page.locator('link[rel=icon]').get_attribute('sizes')=='192x192';page.locator('.faq-item').first.locator('summary').click();expect(page.locator('.faq-item').first.locator('p')).to_be_visible();assert page.locator('.hero-download .store-link').evaluate_all('(links)=>links.map(link=>link.href)')==list(STORES.values());c.close()
  print('PASS English marketing content and PNG favicon, calls to action and FAQ work without JavaScript')
  # The intro must already cover the hero while the animation module is delayed.
  c=browser.new_context(viewport={'width':375,'height':812})
@@ -65,7 +83,7 @@ with sync_playwright() as p:
  page.on('request',lambda request:requests.append(request.url))
  page.goto(BASE);page.keyboard.press('Escape');expect(page.locator('#immersive')).to_have_class('experience is-animated')
  assert page.locator('.scene-artwork img:not(.phone-cover)').count()==0
- assert not any('/vendor/landing-motion/' in url or '/assets/landing/app-' in url for url in requests),requests
+ assert not any('/vendor/landing-motion/' in url or ('/assets/landing/app-' in url and '/assets/landing/app-store-' not in url) for url in requests),requests
  scenes=[
   ('inicio','friends',None,'Friends'),
   ('motion-expenses','plans',None,'Lisbon, Portugal'),
@@ -135,6 +153,6 @@ with sync_playwright() as p:
  expect(page.locator('.step-links [aria-current=step]')).to_have_count(1)
  expect(page.locator('.step-links [aria-current=step][href="#anadir"]')).to_have_count(1)
  expect(visible_sheet).to_have_attribute('data-sheet','add')
- c.close();print('PASS seven scroll scenes, native-style sheet progress, reverse scroll, keyboard, reduced motion, deep links and Google Play')
+ c.close();print('PASS seven scroll scenes, native-style sheet progress, reverse scroll, keyboard, reduced motion, deep links and both stores')
  assert not errors,errors
  browser.close()

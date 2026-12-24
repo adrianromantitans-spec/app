@@ -8,8 +8,15 @@ const text=(key,tag='span',cls='',id='')=>`<${tag}${id?` id="${id}"`:''}${cls?` 
 const paths={arrow:'M5 12h14m-5-5 5 5-5 5',menu:'M4 6h16M4 12h16M4 18h16'};
 const icon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 const brand=`<img class="brand-logo" src="./assets/app-icon-192.png?v=brand-2026" alt="" width="40" height="40"><span class="wordmark">Div<span>Z</span>plit<span>.</span></span>`;
-const playUrl='https://play.google.com/store/apps/details?id=com.divzplit.app';
-const playBadge=(iconOnly=false)=>`<a class="play-link ${iconOnly?'play-icon':'play-badge'}" href="${playUrl}" data-label="playLabel" aria-label="${esc(c.playLabel)}"><img src="./assets/landing/google-play-${iconOnly?'icon':'badge'}.webp" width="${iconOnly?100:376}" height="112" alt=""${iconOnly?'':' decoding="async"'}></a>`;
+const stores = [
+ {id:'app-store', label:'appStoreLabel', url:'https://apps.apple.com/ro/app/divzplit/id6842396852', badge:[360,120], icon:[54,66]},
+ {id:'google-play', label:'playLabel', url:'https://play.google.com/store/apps/details?id=com.divzplit.app', badge:[376,112], icon:[100,112]},
+];
+const storeLinks = (style, {lazy=false} = {}) => stores.map(store => {
+ const [width,height] = store[style];
+ return `<a class="store-link store-${style}" data-store="${store.id}" href="${store.url}" data-label="${store.label}" aria-label="${esc(c[store.label])}"><img src="./assets/landing/${store.id}-${style}.webp" width="${width}" height="${height}" alt="" decoding="async"${lazy?' loading="lazy"':''}></a>`;
+}).join('');
+const storeShortcuts = `<div class="store-shortcuts">${storeLinks('icon')}</div>`;
 const introBoot=`if(!location.hash&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let mode='full';try{if(sessionStorage.getItem('divzplit-marketing-intro')==='1')mode='micro'}catch{}document.documentElement.dataset.intro=mode}`;
 const introMark=[...'DivZplit.'].map(letter=>`<span>${letter}</span>`).join('');
 const scenarios=['travel','house','friends'].map(kind=>{
@@ -33,7 +40,7 @@ const sceneLinks = scenes.map(({id}, index) =>
 const sceneChapters = scenes.map(({id,alias,screen,tab,sheet}) =>
   `<div class="chapter" id="${id}" data-screen-name="${screen}" data-tab="${tab}"${sheet ? ` data-sheet-name="${sheet}"` : ''}>${alias ? `<span class="chapter-alias" id="${alias}"></span>` : ''}</div>`).join('\n        ');
 const shareImage='https://divzplit.com/assets/landing/divzplit-share.webp';
-const ld=JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'DivZplit',url:playUrl,applicationCategory:'FinanceApplication',operatingSystem:'Android',inLanguage:['es','en','ro','pt','fr'],offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'},image:shareImage});
+const ld=JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'DivZplit',url:'https://divzplit.com/',installUrl:stores.map(store=>store.url),applicationCategory:'FinanceApplication',operatingSystem:'iOS, Android',inLanguage:['es','en','ro','pt','fr'],offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'},image:shareImage});
 const digest=source=>createHash('sha256').update(source).digest('base64');
 const html=`<!doctype html>
 <html lang="en">
@@ -53,11 +60,11 @@ const html=`<!doctype html>
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" href="./assets/app-icon-192.png?v=brand-2026" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="./assets/app-icon-180.png?v=brand-2026">
  <link rel="preload" href="./assets/landing/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="./landing-page.css?v=play-1">
+ <link rel="stylesheet" href="./landing-page.css?v=stores-1">
  <script src="./landing-route.js?v=google-broker-1-landing-51"></script>
  <script type="application/ld+json">${ld}</script>
- <script type="module" src="./landing.js?v=play-1"></script>
- <script type="module" src="./landing-motion.js?v=play-1"></script>
+ <script type="module" src="./landing.js?v=stores-1"></script>
+ <script type="module" src="./landing-motion.js?v=stores-1"></script>
 </head>
 <body>
  <div class="cinema-intro" aria-hidden="true"><div class="intro-field"></div><div class="intro-glow"></div><div class="intro-brand"><div class="intro-icon"><i></i><i></i><img src="./assets/app-icon-192.png?v=brand-2026" width="40" height="40" alt=""></div><div class="intro-word">${introMark}</div></div></div>
@@ -67,7 +74,7 @@ const html=`<!doctype html>
   <nav class="nav-links" id="main-navigation" aria-label="${c.navLabel}" data-label="navLabel">
    <a href="#caracteristicas" data-copy="featuresNav">${c.featuresNav}</a><a href="#planes" data-copy="plansNav">${c.plansNav}</a><a href="#preguntas" data-copy="faqNav">${c.faqNav}</a>
   </nav>
-  <div class="nav-actions"><label class="language-control"><span class="sr-only" data-copy="language">${c.language}</span><select id="landing-language" aria-label="${c.language}" data-label="language"><option value="es" lang="es">ES</option><option value="en" lang="en" selected>EN</option><option value="ro" lang="ro">RO</option><option value="pt" lang="pt-BR">PT-BR</option><option value="fr" lang="fr">FR</option></select></label>${playBadge(true)}<button class="menu-toggle" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="${c.menu}" data-label="menu">${icon('menu')}</button></div>
+  <div class="nav-actions"><label class="language-control"><span class="sr-only" data-copy="language">${c.language}</span><select id="landing-language" aria-label="${c.language}" data-label="language"><option value="es" lang="es">ES</option><option value="en" lang="en" selected>EN</option><option value="ro" lang="ro">RO</option><option value="pt" lang="pt-BR">PT-BR</option><option value="fr" lang="fr">FR</option></select></label>${storeShortcuts}<button class="menu-toggle" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="${c.menu}" data-label="menu">${icon('menu')}</button></div>
  </div></header>
  <main id="main" tabindex="-1">
     <div class="experience" id="immersive">
@@ -77,7 +84,7 @@ const html=`<!doctype html>
             <div class="copy-rail">
               ${sceneCaptions}
             </div>
-            <div class="hero-download">${playBadge()}</div>
+            <div class="hero-download store-badges">${storeLinks('badge')}</div>
             <div class="story-actions">
               <a class="scroll-hint" href="#motion-expenses">${text('motionScroll')} <span aria-hidden="true">↓</span></a>
               <ol class="step-links">${sceneLinks}</ol>
@@ -113,10 +120,10 @@ const html=`<!doctype html>
   <section class="section final-section landing-release"><div class="container">
    <h2 data-copy="demoSoon">${esc(c.demoSoon)}</h2>
    <img class="release-mark" src="./assets/app-icon-192.png?v=brand-2026" width="66" height="66" alt="" loading="lazy">
-   ${playBadge()}
+   <div class="store-badges">${storeLinks('badge',{lazy:true})}</div>
   </div></section>
  </main>
- <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-identity"><a class="brand" href="./" aria-label="DivZplit">${brand}</a>${text('footerText','p')}</div><nav aria-label="DivZplit"><h2 data-copy="product">${c.product}</h2><a href="#caracteristicas" data-copy="featuresNav">${c.featuresNav}</a><a href="#planes" data-copy="plansNav">${c.plansNav}</a>${playBadge(true)}</nav><nav aria-label="Information" data-label="legal"><h2 data-copy="legal">${c.legal}</h2><a href="./privacy/" data-legal="privacy" data-copy="privacy">${c.privacy}</a><a href="./terms/" data-legal="terms" data-copy="terms">${c.terms}</a><a href="./delete-account/" data-legal="deletion" data-copy="accountDeletion">${c.accountDeletion}</a><a href="mailto:support@divzplit.com" data-copy="contact">${c.contact}</a></nav></div><div class="footer-bottom"><span>© 2026 DivZplit.</span>${text('footerNote')}</div></div></footer>
+ <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-identity"><a class="brand" href="./" aria-label="DivZplit">${brand}</a>${text('footerText','p')}</div><nav aria-label="DivZplit"><h2 data-copy="product">${c.product}</h2><a href="#caracteristicas" data-copy="featuresNav">${c.featuresNav}</a><a href="#planes" data-copy="plansNav">${c.plansNav}</a>${storeShortcuts}</nav><nav aria-label="Information" data-label="legal"><h2 data-copy="legal">${c.legal}</h2><a href="./privacy/" data-legal="privacy" data-copy="privacy">${c.privacy}</a><a href="./terms/" data-legal="terms" data-copy="terms">${c.terms}</a><a href="./delete-account/" data-legal="deletion" data-copy="accountDeletion">${c.accountDeletion}</a><a href="mailto:support@divzplit.com" data-copy="contact">${c.contact}</a></nav></div><div class="footer-bottom"><span>© 2026 DivZplit.</span>${text('footerNote')}</div></div></footer>
 </body>
 </html>
 `;
