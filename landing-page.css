@@ -778,17 +778,29 @@ body {background:var(--store-paper)}
 .nav-actions {gap:12px}
 .nav-links {margin-inline:auto}
 .nav-links>a {font-size:13px;font-weight:720}
-.play-link {
-  display:inline-grid;place-items:center;vertical-align:middle;border-radius:12px;
-  transition:transform var(--dur-s) var(--ease-out-expo),box-shadow var(--dur-s);
+.store-link {
+  display:inline-grid;place-items:center;vertical-align:middle;border-radius:10px;
 }
-.play-link:hover {transform:translateY(-3px)}
-.play-link:active {transform:scale(.97)}
-.play-link:focus-visible {outline:3px solid #9a55ee;outline-offset:4px}
-.play-icon {width:44px;height:44px;background:white;border:1px solid #e8def2;box-shadow:0 3px 8px #2c144e0e}
-.play-icon img {width:20px;height:auto}
-.play-badge img {width:176px;height:auto}
-.play-badge {box-shadow:0 8px 26px #09001250}
+.store-link:focus-visible {outline:3px solid #9a55ee;outline-offset:4px;z-index:1}
+.store-shortcuts {
+  display:inline-flex;align-items:center;
+  border:1px solid #e8def2;border-radius:12px;background:white;
+  box-shadow:0 3px 8px #2c144e0e;
+}
+.store-icon {width:43px;height:42px}
+.store-icon+.store-icon {border-inline-start:1px solid #eee6f5;border-start-start-radius:0;border-end-start-radius:0}
+.store-icon img {width:auto;height:20px}
+.store-icon:hover {background:#f4ebfd}
+.store-badges {
+  --badge-height:50px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.store-badge {min-height:44px;box-shadow:0 7px 22px #09001240}
+.store-badge img {width:auto;height:var(--badge-height);max-width:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .store-badge {transition:transform var(--dur-s) var(--ease-out-expo)}
+  .store-badge:hover {transform:translateY(-3px)}
+}
 .hero-download {margin-top:27px}
 #immersive .stage {
   border-radius:0 0 clamp(22px,4vw,62px) clamp(22px,4vw,62px);
@@ -834,10 +846,11 @@ body {background:var(--store-paper)}
 }
 .landing-release h2 {color:#fff7ff;max-width:18ch;text-wrap:balance}
 .release-mark {grid-row:1;border-radius:16px;box-shadow:0 12px 28px #0801106b}
-.site-footer .play-icon {margin-top:7px}
+.site-footer .store-shortcuts {margin-top:7px}
 @media (max-width:900px){
   #immersive .stage-inner {width:calc(100% - 42px)}
   .nav-links>a {font-size:11px}
+  .hero-download {--badge-height:44px}
 }
 @media (max-width:720px) and (min-height:500px){
   #immersive .stage {background:radial-gradient(ellipse at 50% 67%,#653391,#381e54 45%,#1b102b 81%)}
@@ -846,18 +859,18 @@ body {background:var(--store-paper)}
   #immersive .copy p {max-width:35ch}
   #immersive .phone-anchor {width:min(252px,61vw,calc((var(--stage-height) - 240px)*.46))}
   .hero-download {margin-top:15px}
-  .play-badge img {width:150px}
+  .store-badges {--badge-height:43px;justify-content:center;gap:9px}
 }
 @media(max-width:720px) and (min-height:500px) and (max-height:680px){
   #immersive .copy h1 {font-size:clamp(1.95rem,7.5vw,2.7rem)}
   #immersive .phone-anchor {width:min(180px,54vw,calc((var(--stage-height) - 202px)*.46))}
   .hero-download {margin-top:10px}
-  .hero-download img {width:123px}
+  .store-badges {--badge-height:40px}
 }
 @media(max-height:499px){
   #immersive .copy h1 {font-size:clamp(1.8rem,5.5vw,3rem)}
   .hero-download {margin-top:12px}
-  .hero-download img {width:126px}
+  .hero-download {--badge-height:34px;gap:6px}
 }
 /* A centered camera cutout and gesture bar frame the Android preview. */
 #immersive .phone-status::before {
@@ -868,10 +881,23 @@ body {background:var(--store-paper)}
   content:"";position:absolute;z-index:7;left:34%;right:34%;bottom:1.55cqw;
   height:.65cqw;border-radius:20px;background:#1a1523;pointer-events:none;
 }
-@media(max-width:360px) {
+@media(max-width:440px) {
   .nav-bar {gap:7px}
-  .nav-actions {gap:7px}
+  .nav-actions {gap:6px}
   .site-header .wordmark {font-size:23px}
   .site-header .brand-logo {width:31px;height:31px}
-  .nav-actions :is(.play-icon,.menu-toggle) {width:39px;height:39px}
+  .nav-actions .store-icon {width:34px}
+  .nav-actions .menu-toggle {width:36px;height:39px}
+}
+@media(max-width:360px) {
+  .nav-bar {width:calc(100% - 24px)}
+  .site-header .wordmark {font-size:21px}
+  .site-header .brand-logo {width:28px;height:28px}
+  .store-badges {--badge-height:40px}
+}
+@media(scripting:none) {
+  #immersive:not(.is-animated) .story {display:flex;flex-direction:column;align-items:inherit}
+  #immersive:not(.is-animated) .copy-rail {display:contents}
+  #immersive:not(.is-animated) .caption:first-child {order:-2;margin-bottom:0}
+  #immersive:not(.is-animated) .hero-download {order:-1}
 }

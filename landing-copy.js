@@ -224,14 +224,14 @@ for (const [language, values] of Object.entries(demoCopy)) {
  Object.assign(landingCopy[language], Object.fromEntries(demoKeys.map((key, index) => [key, values[index]])));
 }
 
-// Download copy and the availability answer follow the Android store release.
-const playCopy = {
- en: ['Get DivZplit on Google Play','Good plans. Fair splits.','Split expenses and keep everyone on the same page, from dinner out to a trip away.','Where can I get DivZplit?','Download DivZplit for Android from Google Play.','Make your next plan together.'],
- es: ['Descarga DivZplit en Google Play','Buenos planes. Cuentas claras.','Reparte gastos y organiza el plan con todos, desde una cena hasta un viaje.','¿Dónde puedo descargar DivZplit?','Descarga DivZplit para Android desde Google Play.','Organiza vuestro próximo plan.'],
- ro: ['Descarcă DivZplit de pe Google Play','Planuri bune. Cheltuieli împărțite.','Împarte cheltuielile și organizează totul împreună, de la o cină la o călătorie.','De unde pot descărca DivZplit?','Descarcă DivZplit pentru Android de pe Google Play.','Organizați următorul plan împreună.'],
- pt: ['Baixe o DivZplit no Google Play','Bons planos. Divisão justa.','Divida as despesas e organize tudo em grupo, do jantar à viagem.','Onde posso baixar o DivZplit?','Baixe o DivZplit para Android no Google Play.','Organizem o próximo plano juntos.'],
- fr: ['Télécharger DivZplit sur Google Play','De bons plans. Des comptes clairs.','Partagez les dépenses et organisez vos projets ensemble, du dîner au voyage.','Où télécharger DivZplit ?','Téléchargez DivZplit pour Android sur Google Play.','Organisez votre prochain projet ensemble.'],
+// Download labels and availability for both mobile stores.
+const storeCopy = {
+ en: ['Get DivZplit on Google Play','Download DivZplit on the App Store','Good plans. Fair splits.','Split expenses and keep everyone on the same page, from dinner out to a trip away.','Where can I get DivZplit?','Download DivZplit for iPhone from the App Store or for Android from Google Play.','Make your next plan together.'],
+ es: ['Descarga DivZplit en Google Play','Descarga DivZplit en el App Store','Buenos planes. Cuentas claras.','Reparte gastos y organiza el plan con todos, desde una cena hasta un viaje.','¿Dónde puedo descargar DivZplit?','Descarga DivZplit para iPhone en el App Store o para Android en Google Play.','Organiza vuestro próximo plan.'],
+ ro: ['Descarcă DivZplit de pe Google Play','Descarcă DivZplit din App Store','Planuri bune. Cheltuieli împărțite.','Împarte cheltuielile și organizează totul împreună, de la o cină la o călătorie.','De unde pot descărca DivZplit?','Descarcă DivZplit pentru iPhone din App Store sau pentru Android de pe Google Play.','Organizați următorul plan împreună.'],
+ pt: ['Baixe o DivZplit no Google Play','Baixe o DivZplit na App Store','Bons planos. Divisão justa.','Divida as despesas e organize tudo em grupo, do jantar à viagem.','Onde posso baixar o DivZplit?','Baixe o DivZplit para iPhone na App Store ou para Android no Google Play.','Organizem o próximo plano juntos.'],
+ fr: ['Télécharger DivZplit sur Google Play','Télécharger DivZplit sur l’App Store','De bons plans. Des comptes clairs.','Partagez les dépenses et organisez vos projets ensemble, du dîner au voyage.','Où télécharger DivZplit ?','Téléchargez DivZplit pour iPhone sur l’App Store ou pour Android sur Google Play.','Organisez votre prochain projet ensemble.'],
 };
-for (const [language, [playLabel, motionTitle, motionIntro, faq4, faq4Body, demoSoon]] of Object.entries(playCopy)) {
- Object.assign(landingCopy[language], {playLabel, motionTitle, motionIntro, faq4, faq4Body, demoSoon});
+for (const [language, [playLabel, appStoreLabel, motionTitle, motionIntro, faq4, faq4Body, demoSoon]] of Object.entries(storeCopy)) {
+ Object.assign(landingCopy[language], {playLabel, appStoreLabel, motionTitle, motionIntro, faq4, faq4Body, demoSoon});
 }
